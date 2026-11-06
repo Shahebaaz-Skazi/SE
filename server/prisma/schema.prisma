@@ -1,0 +1,1460 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------
+// FOUNDATION & SYSTEM
+// ---------------------------------------------------------
+
+model User {
+  id                  String    @id @default(uuid())
+  email               String    @unique
+  passwordHash        String
+  name                String
+  role                Role      @default(VIEWER)
+  assignedSites       String? // JSON string of site IDs, e.g. ["site-tm-1", "site-tm-2"]
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  isStatutoryApprover Boolean   @default(false)
+
+  // Base fields
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+
+  sessions              Session[]
+  auditLogs             AuditLog[]
+  notifications         Notification[]
+  approvalsRequested    Approval[]       @relation("Requester")
+  approvalsGranted      Approval[]       @relation("Approver")
+  safetyRecordsCreated  SafetyRecord[]   @relation("SafetyRecordCreatedBy")
+  safetyRecordsResolved SafetyRecord[]   @relation("SafetyRecordResolvedBy")
+  aiConversations       AiConversation[]
+  aiMemories            AiMemory[]
+}
+
+enum Role {
+  OWNER
+  ACCOUNTANT
+  HR
+  SUPERVISOR
+  VIEWER
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  refreshToken String   @unique
+  expiresAt    DateTime
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SystemSetting {
+  id            String    @id @default(uuid())
+  key           String    @unique
+  value         String // JSON stringified
+  effectiveFrom DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model NumberSeries {
+  id            String @id @default(uuid())
+  prefix        String
+  financialYear String
+  currentSeq    Int    @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  @@unique([prefix, financialYear])
+}
+
+model AuditLog {
+  id         String  @id @default(uuid())
+  userId     String?
+  user       User?   @relation(fields: [userId], references: [id])
+  action     String
+  entityType String
+  entityId   String
+  before     String? // JSON
+  after      String? // JSON
+
+  createdAt DateTime @default(now())
+}
+
+model DomainEvent {
+  id        String  @id @default(uuid())
+  eventType String
+  payload   String // JSON
+  processed Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Notification {
+  id      String  @id @default(uuid())
+  userId  String
+  user    User    @relation(fields: [userId], references: [id])
+  title   String
+  message String
+  link    String?
+  read    Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AiConversation {
+  id          String                 @id @default(uuid())
+  userId      String
+  user        User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String                 @default("New Sonali AI conversation")
+  messages    AiMessage[]
+  attachments AiDocumentAttachment[]
+  createdAt   DateTime               @default(now())
+  updatedAt   DateTime               @updatedAt
+
+  @@index([userId, updatedAt])
+}
+
+model AiMessage {
+  id             String                 @id @default(uuid())
+  conversationId String
+  conversation   AiConversation         @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  content        String
+  context        Json?
+  actions        AiAction[]
+  attachments    AiDocumentAttachment[]
+  createdAt      DateTime               @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model AiDocumentAttachment {
+  id             String         @id @default(uuid())
+  conversationId String
+  conversation   AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  messageId      String?
+  message        AiMessage?     @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  storageKey     String         @unique
+  originalName   String
+  mimeType       String
+  sizeBytes      Int
+  sha256         String
+  classification String         @default("OTHER")
+  status         String         @default("UPLOADED")
+  validation     Json?
+  uploadedAt     DateTime       @default(now())
+
+  @@index([conversationId, uploadedAt])
+  @@index([messageId])
+  @@index([sha256])
+}
+
+model AiAction {
+  id          String    @id @default(uuid())
+  messageId   String
+  message     AiMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  type        String
+  label       String
+  payload     Json?
+  status      String    @default("PROPOSED") // PROPOSED | CONFIRMED | DISMISSED
+  riskLevel   String    @default("LOW")
+  confirmedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([messageId])
+  @@index([status, createdAt])
+}
+
+model AiMemory {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourceMessageId String   @unique
+  content         String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+model ScheduledJob {
+  id       String    @id @default(uuid())
+  jobName  String
+  status   String
+  runAt    DateTime
+  lockedAt DateTime?
+  payload  String? // JSON
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Approval {
+  id         String         @id @default(uuid())
+  entityType String
+  entityId   String
+  action     String
+  status     ApprovalStatus @default(PENDING)
+  notes      String?
+
+  requesterId String
+  requester   User    @relation("Requester", fields: [requesterId], references: [id])
+  approverId  String?
+  approver    User?   @relation("Approver", fields: [approverId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+// ---------------------------------------------------------
+// CLIENTS & CONTRACTS
+// ---------------------------------------------------------
+
+model Client {
+  id             String  @id @default(uuid())
+  name           String
+  gstin          String?
+  billingAddress String?
+  state          String?
+  phone          String?
+  email          String?
+  rateCards      Json? // Array of ClientRateCard: [{ skillCategory, minWagePaise, contractRatePaise }]
+  tdsRate        Float   @default(1.0)
+
+  sites               ClientSite[]
+  quotations          Quotation[]
+  purchaseOrders      PurchaseOrder[]
+  invoices            Invoice[]
+  receipts            PaymentReceipt[]
+  collectionFollowUps CollectionFollowUp[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model ClientSite {
+  id       String  @id @default(uuid())
+  clientId String
+  client   Client  @relation(fields: [clientId], references: [id])
+  name     String
+  address  String?
+
+  requirements        Requirement[]
+  deployments         Deployment[]
+  attendances         Attendance[]
+  replacements        WorkerReplacementLog[]
+  attendanceConflicts AttendanceConflict[]
+  safetyRecords       SafetyRecord[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model ContractRate {
+  id            String    @id @default(uuid())
+  clientId      String
+  skillCategory String
+  billingRate   Int // Paise
+  workerWage    Int // Paise
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+// ---------------------------------------------------------
+// WORKERS & HR
+// ---------------------------------------------------------
+
+model Worker {
+  id                      String       @id @default(uuid())
+  workerId                String       @unique // e.g. EMP-001
+  name                    String
+  phone                   String
+  dob                     DateTime?
+  gender                  String?
+  address                 String?
+  skillCategory           String
+  dailyWagePaise          Int          @default(65000)
+  department              String       @default("Assembly")
+  recruitedByUserId       String?
+  responsibleSupervisorId String?
+  kycStatus               String       @default("PENDING") // PENDING, MANUAL_REVIEW, VERIFIED, REJECTED
+  status                  WorkerStatus @default(ONBOARDING)
+  joiningDate             DateTime     @default(now())
+
+  documents              WorkerDocument[]
+  kycVerifications       WorkerKycVerification[]
+  consents               KycConsentRecord[]
+  deployments            Deployment[]
+  attendances            Attendance[]
+  advances               Advance[]
+  payrollLines           PayrollLine[]
+  offboarding            OffboardingRecord?
+  absentReplacements     WorkerReplacementLog[]  @relation("AbsentWorker")
+  replacementAssignments WorkerReplacementLog[]  @relation("ReplacementWorker")
+  attendanceConflicts    AttendanceConflict[]
+  safetyRecords          SafetyRecord[]
+  whatsappMessages       WhatsAppMessage[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+enum WorkerStatus {
+  ONBOARDING
+  ACTIVE
+  INACTIVE
+  OFFBOARDED
+}
+
+model WorkerDocument {
+  id         String    @id @default(uuid())
+  workerId   String
+  worker     Worker    @relation(fields: [workerId], references: [id])
+  docType    String // AADHAAR, PAN, MEDICAL, POLICE
+  fileUrl    String
+  expiryDate DateTime?
+  status     String    @default("PENDING") // VERIFIED, PENDING, EXPIRED
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model WorkerKycVerification {
+  id                 String    @id @default(uuid())
+  workerId           String
+  worker             Worker    @relation(fields: [workerId], references: [id])
+  documentType       String // AADHAAR, PAN, BANK_ACCOUNT, etc.
+  status             String // VERIFIED, MISMATCH, MANUAL_REVIEW, etc.
+  provider           String? // UIDAI_OFFLINE_SECURE_QR, NSDL, etc.
+  verificationMethod String? // OFFLINE_QR_SIGNED, PENNY_DROP, etc.
+  maskedIdentifier   String? // XXXX-XXXX-1234
+  verifiedFields     String? // JSON stringified verified fields
+  expiryDate         DateTime?
+  fileUrl            String?
+  lastAttemptAt      DateTime?
+  verifiedAt         DateTime?
+  externalRefId      String?
+  mismatchDetails    String? // JSON stringified discrepancies
+  manualReviewNotes  String?
+  reviewedByUserId   String?
+  reviewedAt         DateTime?
+  auditTrail         String? // JSON stringified audit trail
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  @@index([workerId, documentType])
+}
+
+model KycConsentRecord {
+  id               String  @id @default(uuid())
+  workerId         String
+  worker           Worker  @relation(fields: [workerId], references: [id])
+  documentType     String
+  consentGiven     Boolean @default(true)
+  purpose          String
+  ipAddress        String?
+  capturedByUserId String
+
+  createdAt DateTime @default(now())
+
+  @@index([workerId, documentType])
+}
+
+model KycChecklistConfig {
+  id            String  @id @default(uuid())
+  roleOrSkill   String?
+  siteId        String?
+  mandatoryDocs String // JSON array of DocumentType
+  optionalDocs  String // JSON array of DocumentType
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model OffboardingRecord {
+  id                    String  @id @default(uuid())
+  workerId              String  @unique
+  worker                Worker  @relation(fields: [workerId], references: [id])
+  reason                String
+  settlementAmount      Int // Paise
+  cleared               Boolean @default(false)
+  checklist             Json? // store clearance, id card, ppe, etc.
+  daysWorked            Float   @default(0)
+  dailyWagePaise        Int     @default(0)
+  pendingWagesPaise     Int     @default(0)
+  advanceDeductionPaise Int     @default(0)
+  assetDeductionPaise   Int     @default(0)
+  netSettlementPaise    Int     @default(0)
+  manualOverrideReason  String?
+  status                String  @default("IN_PROGRESS") // IN_PROGRESS, COMPLETED, CANCELLED
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+// ---------------------------------------------------------
+// SALES & OPERATIONS
+// ---------------------------------------------------------
+
+model Quotation {
+  id              String      @id @default(uuid())
+  quotationNo     String      @unique
+  clientId        String
+  client          Client      @relation(fields: [clientId], references: [id])
+  siteId          String?
+  status          QuoteStatus @default(DRAFT)
+  validUntil      DateTime?
+  termsTemplate   String?
+  subtotal        Int // Paise
+  cgstTotal       Int         @default(0) // Paise
+  sgstTotal       Int         @default(0) // Paise
+  igstTotal       Int         @default(0) // Paise
+  gstTotal        Int // Paise
+  grandTotal      Int // Paise
+  versionNum      Int         @default(1)
+  isLatest        Boolean     @default(true)
+  rejectionReason String?
+  followUpDate    DateTime?
+
+  lineItems      QuotationLineItem[]
+  purchaseOrders PurchaseOrder[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+enum QuoteStatus {
+  DRAFT
+  PENDING_APPROVAL
+  SENT
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+model QuotationLineItem {
+  id              String    @id @default(uuid())
+  quotationId     String
+  quotation       Quotation @relation(fields: [quotationId], references: [id])
+  trade           String
+  headcount       Int       @default(1)
+  ratePerDayPaise Int       @default(0)
+  workerRatePerDayPaise Int @default(0)
+  durationDays    Int       @default(30)
+  otTerms         String?
+  conveyanceTerms String?
+  description     String
+  quantity        Int       @default(1)
+  rate            Int // Paise
+  amount          Int // Paise
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model PurchaseOrder {
+  id              String     @id @default(uuid())
+  poNumber        String     @unique
+  clientId        String
+  client          Client     @relation(fields: [clientId], references: [id])
+  siteId          String?
+  quotationId     String?
+  quotation       Quotation? @relation(fields: [quotationId], references: [id])
+  startDate       DateTime
+  endDate         DateTime
+  totalValue      Int // Paise
+  consumedValue   Int        @default(0) // Paise
+  status          POStatus   @default(OPEN)
+  lines           Json? // Array of PO line items
+  amendments      Json? // Array of PO amendments
+  closeReason     String?
+  renewedFromPoId String?
+
+  requirements Requirement[]
+  invoices     Invoice[]
+  replacements WorkerReplacementLog[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+enum POStatus {
+  OPEN
+  IN_PROGRESS
+  EXHAUSTED
+  CLOSED
+  CANCELLED
+}
+
+model Requirement {
+  id              String         @id @default(uuid())
+  purchaseOrderId String?
+  purchaseOrder   PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id])
+  clientId        String
+  siteId          String
+  site            ClientSite     @relation(fields: [siteId], references: [id])
+  skillCategory   String
+  headcount       Int
+  headcountFilled Int            @default(0)
+  neededByDate    DateTime
+  status          String         @default("Open") // Open, Partly Filled, Filled, Cancelled, Overdue
+
+  deployments Deployment[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model Deployment {
+  id                   String            @id @default(uuid())
+  requirementId        String?
+  requirement          Requirement?      @relation(fields: [requirementId], references: [id])
+  purchaseOrderId      String?
+  workerId             String
+  worker               Worker            @relation(fields: [workerId], references: [id])
+  siteId               String
+  site                 ClientSite        @relation(fields: [siteId], references: [id])
+  shift                String            @default("General")
+  startDate            DateTime
+  endDate              DateTime?
+  expectedReleaseDate  DateTime?
+  agreedDailyWagePaise Int               @default(0)
+  status               String            @default("ACTIVE") // ACTIVE, RELEASE_DUE, ENDED
+  endReason            String?
+  whatsappMessages     WhatsAppMessage[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model WhatsAppMessage {
+  id                 String      @id @default(uuid())
+  workerId           String
+  worker             Worker      @relation(fields: [workerId], references: [id], onDelete: Cascade)
+  deploymentId       String?
+  deployment         Deployment? @relation(fields: [deploymentId], references: [id], onDelete: SetNull)
+  eventType          String
+  recipientPhone     String
+  messageBody        String
+  templateName       String?
+  templateParameters Json?
+  provider           String      @default("WHATSAPP_CLOUD_API")
+  status             String      @default("QUEUED") // QUEUED | SENT | FAILED | SKIPPED
+  providerMessageId  String?
+  errorMessage       String?
+  attempts           Int         @default(0)
+  sentAt             DateTime?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  @@index([workerId, createdAt])
+  @@index([deploymentId])
+  @@index([status, createdAt])
+}
+
+// ---------------------------------------------------------
+// EXECUTION & ATTENDANCE
+// ---------------------------------------------------------
+
+model Attendance {
+  id             String           @id @default(uuid())
+  workerId       String
+  worker         Worker           @relation(fields: [workerId], references: [id])
+  siteId         String
+  site           ClientSite       @relation(fields: [siteId], references: [id])
+  date           DateTime         @db.Date
+  status         AttendanceStatus
+  shift          String           @default("General")
+  nightShift     Boolean          @default(false)
+  overtimeHours  Int              @default(0)
+  markedByUserId String?
+  locked         Boolean          @default(false)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+
+  @@unique([workerId, date])
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  HALF_DAY
+  WEEKLY_OFF
+  HOLIDAY
+  LEAVE
+}
+
+model CertifiedAttendance {
+  id               String   @id @default(uuid())
+  workerId         String
+  siteId           String
+  month            String // YYYY-MM
+  certifiedDays    Float
+  overtimeHours    Int      @default(0)
+  recordedByUserId String?
+  recordedAt       DateTime @default(now())
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  version          Int      @default(1)
+
+  @@unique([workerId, siteId, month])
+}
+
+model AttendanceMonthLock {
+  id          String    @id @default(uuid())
+  siteId      String
+  month       String // YYYY-MM
+  status      String    @default("Draft") // Draft | Submitted | Reviewed | Locked
+  submittedBy String?
+  reviewedBy  String?
+  lockedBy    String?
+  lockedAt    DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  version     Int       @default(1)
+
+  @@unique([siteId, month])
+}
+
+model AttendanceCorrectionRequest {
+  id          String   @id @default(uuid())
+  siteId      String
+  date        String // YYYY-MM-DD
+  workerId    String
+  oldStatus   String
+  newStatus   String
+  reason      String
+  requestedBy String
+  status      String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  approvedBy  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  version     Int      @default(1)
+}
+
+// ---------------------------------------------------------
+// FINANCIALS & PAYROLL
+// ---------------------------------------------------------
+
+model Advance {
+  id        String        @id @default(uuid())
+  workerId  String
+  worker    Worker        @relation(fields: [workerId], references: [id])
+  amount    Int // Paise
+  reason    String?
+  recovered Int           @default(0) // Paise
+  status    AdvanceStatus @default(OPEN)
+
+  recoveries AdvanceRecovery[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+enum AdvanceStatus {
+  OPEN
+  CLOSED
+}
+
+model AdvanceRecovery {
+  id           String  @id @default(uuid())
+  advanceId    String
+  advance      Advance @relation(fields: [advanceId], references: [id])
+  payrollRunId String?
+  amount       Int // Paise
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model PayrollRun {
+  id                    String        @id @default(uuid())
+  month                 Int // 1-12
+  year                  Int
+  monthStr              String? // YYYY-MM e.g. "2026-04"
+  status                PayrollStatus @default(DRAFT)
+  totalGross            Int           @default(0) // Paise
+  totalNet              Int           @default(0) // Paise
+  paymentBatchReference String?
+  revertReason          String?
+  revertedAt            DateTime?
+  paidDate              DateTime?
+  paidByUserId          String?
+  paidByUserName        String?
+
+  lines                PayrollLine[]
+  bankStatementImports BankStatementImport[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+enum PayrollStatus {
+  DRAFT
+  PREPARED_FOR_PAYMENT
+  LOCKED
+  PAID
+}
+
+model PayrollLine {
+  id                 String             @id @default(uuid())
+  payrollRunId       String
+  payrollRun         PayrollRun         @relation(fields: [payrollRunId], references: [id])
+  workerId           String
+  worker             Worker             @relation(fields: [workerId], references: [id])
+  daysWorked         Float
+  otHours            Float              @default(0)
+  dailyWagePaise     Int                @default(0)
+  grossPay           Int // Paise
+  pfDeduction        Int                @default(0) // Paise
+  esiDeduction       Int                @default(0) // Paise
+  ptDeduction        Int                @default(0) // Paise
+  advanceDeduction   Int                @default(0) // Paise
+  netPay             Int // Paise
+  employerPf         Int                @default(0) // Paise
+  employerEsi        Int                @default(0) // Paise
+  bonusProvision     Int                @default(0) // Paise
+  employerCost       Int                @default(0) // Paise (CTC)
+  failureReason      String?
+  status             String             @default("Pending") // Pending | Prepared for Payment | Paid | Failed
+  paymentReference   String?
+  paidAt             DateTime?
+  paidByUserId       String?
+  paidByUserName     String?
+  bankPaymentMatches BankPaymentMatch[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model BankStatementImport {
+  id                    String      @id @default(uuid())
+  payrollRunId          String?
+  payrollRun            PayrollRun? @relation(fields: [payrollRunId], references: [id])
+  month                 String
+  sourceFileUrl         String
+  sourceFileName        String
+  sourceHash            String
+  extractionProvider    String
+  extractionStatus      String      @default("PENDING") // PENDING | EXTRACTED | FAILED
+  extractedTransactions Json?
+  uploadedByUserId      String?
+  uploadedByUserName    String?
+  errorMessage          String?
+
+  matches   BankPaymentMatch[]
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  version   Int                @default(1)
+
+  @@unique([month, sourceHash])
+}
+
+model BankPaymentMatch {
+  id                   String              @id @default(uuid())
+  statementImportId    String
+  statementImport      BankStatementImport @relation(fields: [statementImportId], references: [id])
+  payrollLineId        String?
+  payrollLine          PayrollLine?        @relation(fields: [payrollLineId], references: [id])
+  workerId             String?
+  workerName           String?
+  transactionDate      DateTime?
+  transactionReference String?
+  narration            String?
+  paidAmount           Int
+  expectedAmount       Int?
+  confidence           Float               @default(0)
+  status               String              @default("REVIEW_REQUIRED") // AUTO_CONFIRMED | REVIEW_REQUIRED | APPLIED | REJECTED | UNMATCHED
+  proofFileUrl         String?
+  payslipFileUrl       String?
+  whatsappStatus       String              @default("NOT_QUEUED") // NOT_QUEUED | QUEUED | SENT | FAILED
+  whatsappMessageId    String?
+  whatsappError        String?
+  appliedAt            DateTime?
+  appliedByUserId      String?
+  appliedByUserName    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  @@index([statementImportId])
+  @@index([payrollLineId])
+}
+
+model Invoice {
+  id                 String         @id @default(uuid())
+  invoiceNo          String         @unique
+  clientId           String
+  client             Client         @relation(fields: [clientId], references: [id])
+  purchaseOrderId    String?
+  purchaseOrder      PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id])
+  poNumber           String?
+  billTo             String?
+  billToAddress      String?
+  date               DateTime
+  dueDate            DateTime
+  subtotal           Int // Paise
+  cgst               Int            @default(0) // Paise
+  sgst               Int            @default(0) // Paise
+  igst               Int            @default(0) // Paise
+  total              Int // Paise
+  paidAmount         Int            @default(0) // Paise
+  status             InvoiceStatus  @default(DRAFT)
+  paymentReference   String?
+  paidDate           DateTime?
+  paidByUserId       String?
+  paidByUserName     String?
+  description        String?
+  workerCount        Int            @default(1)
+  daysWorked         Float          @default(26)
+  ratePerDay         Int            @default(75000) // Paise
+  month              String? // YYYY-MM
+  annexureData       Json? // [{ workerId, name, trade, days, otHours, baseRate, baseAmount, otRate, otAmount, lineTotal }]
+  penaltyDeductions  Int            @default(0) // Paise
+  linkedPenaltyId    String?
+  shortPaymentReason String?
+
+  lineItems           InvoiceLineItem[]
+  receipts            PaymentReceipt[]
+  collectionFollowUps CollectionFollowUp[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PENDING
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+model InvoiceLineItem {
+  id          String  @id @default(uuid())
+  invoiceId   String
+  invoice     Invoice @relation(fields: [invoiceId], references: [id])
+  description String
+  sacCode     String?
+  quantity    Int
+  rate        Int // Paise
+  amount      Int // Paise
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model PaymentReceipt {
+  id                   String   @id @default(uuid())
+  receiptNo            String   @unique
+  clientId             String
+  client               Client   @relation(fields: [clientId], references: [id])
+  invoiceId            String?
+  invoice              Invoice? @relation(fields: [invoiceId], references: [id])
+  amount               Int // Paise
+  tdsDeducted          Int      @default(0) // Paise
+  gstTdsDeducted       Int      @default(0) // Paise
+  paymentMode          String   @default("NEFT")
+  date                 DateTime
+  referenceNo          String?
+  notes                String?
+  shortPaymentReason   String?
+  reversalReason       String?
+  isReversed           Boolean  @default(false)
+  tdsCertificateStatus String   @default("PENDING") // PENDING | MATCHED | FORM_26AS_CONFIRMED
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model ClientPenalty {
+  id               String    @id @default(uuid())
+  clientId         String
+  siteId           String?
+  amountPaise      Int
+  incidentDate     DateTime  @default(now())
+  category         String
+  description      String
+  status           String    @default("REGISTERED") // REGISTERED | DEDUCTED_FROM_INVOICE | WAIVED
+  appliedInvoiceId String?
+  deductedAt       DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  version          Int       @default(1)
+}
+
+model SafetyRecord {
+  id                  String      @id @default(uuid())
+  recordNo            String      @unique
+  recordType          String
+  subjectType         String
+  workerId            String?
+  worker              Worker?     @relation(fields: [workerId], references: [id])
+  vehicleRegistration String?
+  siteId              String?
+  site                ClientSite? @relation(fields: [siteId], references: [id])
+  category            String
+  severity            String      @default("MEDIUM")
+  title               String
+  details             String
+  instructionText     String?
+  fineAmountPaise     Int         @default(0)
+  fineStatus          String      @default("NOT_APPLICABLE")
+  status              String      @default("OPEN")
+  dueDate             DateTime?
+  evidenceUrl         String?
+  notifySupervisor    Boolean     @default(true)
+  createdByUserId     String
+  createdBy           User        @relation("SafetyRecordCreatedBy", fields: [createdByUserId], references: [id])
+  resolvedByUserId    String?
+  resolvedBy          User?       @relation("SafetyRecordResolvedBy", fields: [resolvedByUserId], references: [id])
+  resolvedAt          DateTime?
+  resolutionNotes     String?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  version             Int         @default(1)
+
+  @@index([recordType, status])
+  @@index([workerId, createdAt])
+  @@index([siteId, createdAt])
+}
+
+model Vendor {
+  id          String       @id @default(uuid())
+  name        String
+  category    String
+  phone       String?
+  email       String?
+  gstin       String?
+  pan         String?
+  bankAccount String?
+  ifsc        String?
+  bills       VendorBill[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  version     Int          @default(1)
+}
+
+model VendorBill {
+  id               String    @id @default(uuid())
+  vendorId         String
+  vendor           Vendor    @relation(fields: [vendorId], references: [id])
+  billNumber       String
+  billDate         DateTime
+  dueDate          DateTime
+  totalAmountPaise Int
+  paidAmountPaise  Int       @default(0)
+  status           String    @default("PENDING") // PENDING | PARTIALLY_PAID | PAID
+  description      String?
+  referenceNo      String?
+  paidAt           DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  version          Int       @default(1)
+}
+
+model PettyCashVoucher {
+  id                String   @id @default(uuid())
+  voucherNumber     String   @unique
+  type              String // INFLOW | OUTFLOW
+  amountPaise       Int
+  category          String
+  recipientOrSource String
+  description       String
+  authorizedBy      String
+  date              DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  version           Int      @default(1)
+}
+
+model LeaveApplication {
+  id         String    @id @default(uuid())
+  workerId   String
+  leaveType  String // CASUAL | SICK | PAID | UNPAID
+  startDate  DateTime
+  endDate    DateTime
+  days       Float
+  reason     String
+  status     String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  reviewedBy String?
+  reviewedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  version    Int       @default(1)
+}
+
+model OvertimeRequest {
+  id             String    @id @default(uuid())
+  siteId         String
+  date           DateTime
+  workerId       String
+  requestedHours Float
+  approvedHours  Float?
+  reason         String
+  status         String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  supervisorId   String
+  reviewedBy     String?
+  reviewedAt     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  version        Int       @default(1)
+}
+
+model Lead {
+  id                 String    @id @default(uuid())
+  companyName        String
+  contactPerson      String
+  phone              String
+  email              String?
+  estimatedHeadcount Int       @default(0)
+  stage              String    @default("NEW") // NEW | CONTACTED | QUOTE_SENT | WON | LOST
+  notes              String?
+  nextFollowUpDate   DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  version            Int       @default(1)
+}
+
+model StockItem {
+  id             String             @id @default(uuid())
+  itemCode       String             @unique
+  name           String
+  category       String // PPE | TOOLS | UNIFORM
+  quantityOnHand Int                @default(0)
+  unit           String             @default("Pairs")
+  minThreshold   Int                @default(10)
+  transactions   StockTransaction[]
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  version        Int                @default(1)
+}
+
+model StockTransaction {
+  id          String    @id @default(uuid())
+  stockItemId String
+  stockItem   StockItem @relation(fields: [stockItemId], references: [id])
+  type        String // INWARD | ISSUE
+  quantity    Int
+  workerId    String?
+  siteId      String?
+  issuedBy    String
+  notes       String?
+  date        DateTime  @default(now())
+  createdAt   DateTime  @default(now())
+}
+
+model WorkerGrievance {
+  id              String    @id @default(uuid())
+  workerId        String
+  category        String
+  description     String
+  severity        String    @default("MEDIUM") // LOW | MEDIUM | HIGH | CRITICAL
+  status          String    @default("OPEN") // OPEN | INVESTIGATING | RESOLVED
+  resolutionNotes String?
+  resolvedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  version         Int       @default(1)
+}
+
+model GatePassInduction {
+  id                     String    @id @default(uuid())
+  workerId               String
+  siteId                 String
+  passNumber             String
+  safetyInductionDate    DateTime
+  medicalFitnessDate     DateTime
+  policeVerificationDate DateTime?
+  expiryDate             DateTime
+  status                 String    @default("VALID") // VALID | EXPIRED | SUSPENDED
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  version                Int       @default(1)
+}
+
+model DocumentTemplate {
+  id           String   @id @default(uuid())
+  templateCode String   @unique
+  name         String
+  category     String
+  content      String // Markdown / HTML with placeholders
+  variables    String // JSON array of variables
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  version      Int      @default(1)
+}
+
+model IdempotencyKey {
+  key          String   @id
+  userId       String?
+  action       String
+  responseCode Int
+  responseBody String // JSON string
+  createdAt    DateTime @default(now())
+  expiresAt    DateTime
+}
+
+model StaffPayslip {
+  id               String    @id @default(uuid())
+  userId           String
+  month            String // YYYY-MM
+  basicSalaryPaise Int
+  hraPaise         Int       @default(0)
+  allowancesPaise  Int       @default(0)
+  grossSalaryPaise Int
+  pfDeductionPaise Int       @default(0)
+  ptDeductionPaise Int       @default(0)
+  netSalaryPaise   Int
+  status           String    @default("GENERATED") // GENERATED | PAID
+  paymentReference String?
+  paidAt           DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  version          Int       @default(1)
+
+  @@unique([userId, month])
+}
+
+model Expense {
+  id          String   @id @default(uuid())
+  category    String
+  amount      Int // Paise
+  date        DateTime
+  description String?
+  vendorName  String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model ComplianceDocument {
+  id         String    @id @default(uuid())
+  title      String
+  docType    String
+  fileUrl    String
+  expiryDate DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+model Asset {
+  id         String      @id @default(uuid())
+  name       String
+  category   String
+  assignedTo String? // WorkerId or userId
+  issuedDate DateTime?
+  status     AssetStatus @default(AVAILABLE)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+enum AssetStatus {
+  AVAILABLE
+  ISSUED
+  MAINTENANCE
+  RETIRED
+}
+
+model Task {
+  id           String     @id @default(uuid())
+  title        String
+  description  String?
+  assignedToId String?
+  dueDate      DateTime?
+  status       TaskStatus @default(TODO)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+model CollectionFollowUp {
+  id             String    @id @default(uuid())
+  invoiceId      String
+  invoice        Invoice   @relation(fields: [invoiceId], references: [id])
+  clientId       String
+  client         Client    @relation(fields: [clientId], references: [id])
+  contactPerson  String?
+  contactChannel String    @default("WHATSAPP") // WHATSAPP, EMAIL, PHONE, IN_PERSON
+  promisedDate   DateTime?
+  promisedAmount Int? // Paise
+  notes          String
+  status         String    @default("OPEN") // OPEN, PROMISED, LAPSED, RESOLVED
+  reminderSentAt DateTime?
+  createdById    String?
+  createdByName  String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+
+  @@index([clientId, status])
+  @@index([invoiceId])
+}
+
+model WorkerReplacementLog {
+  id                  String         @id @default(uuid())
+  siteId              String
+  site                ClientSite     @relation(fields: [siteId], references: [id])
+  purchaseOrderId     String?
+  purchaseOrder       PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id])
+  absentWorkerId      String
+  absentWorker        Worker         @relation("AbsentWorker", fields: [absentWorkerId], references: [id])
+  replacementWorkerId String
+  replacementWorker   Worker         @relation("ReplacementWorker", fields: [replacementWorkerId], references: [id])
+  shift               String         @default("General")
+  date                DateTime       @default(now())
+  reason              String?
+  deployedById        String?
+  deployedByName      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   Int      @default(1)
+
+  @@index([siteId, date])
+}
+
+model SelfServiceShareToken {
+  id             String    @id @default(uuid())
+  tokenHash      String    @unique // SHA-256 hash of plaintext token
+  entityType     String // WORKER_PAYSLIP, WORKER_ATTENDANCE, CLIENT_PORTAL
+  entityId       String // workerId or clientId
+  month          String? // YYYY-MM
+  expiresAt      DateTime
+  isRevoked      Boolean   @default(false)
+  revokedAt      DateTime?
+  revokedReason  String?
+  accessCount    Int       @default(0)
+  lastAccessedAt DateTime?
+  createdById    String?
+
+  accessLogs SelfServiceAccessLog[]
+  createdAt  DateTime               @default(now())
+  updatedAt  DateTime               @updatedAt
+
+  @@index([tokenHash])
+  @@index([entityId, entityType])
+}
+
+model SelfServiceAccessLog {
+  id            String                @id @default(uuid())
+  tokenId       String
+  token         SelfServiceShareToken @relation(fields: [tokenId], references: [id], onDelete: Cascade)
+  ipAddress     String?
+  userAgent     String?
+  success       Boolean               @default(true)
+  blockedReason String?
+  accessedAt    DateTime              @default(now())
+
+  @@index([tokenId, accessedAt])
+}
+
+model StatutoryRuleConfig {
+  id                String    @id @default(uuid())
+  effectiveFrom     DateTime  @default(now())
+  effectiveTo       DateTime?
+  status            String    @default("UNCONFIRMED_PENDING_CA") // UNCONFIRMED_PENDING_CA | CONFIRMED_BY_CA
+  confirmedByCaName String?
+  confirmedAt       DateTime?
+
+  // PF Rules (EPF & MP Act 1952)
+  pfEmployerPercent  Float @default(12.0)
+  pfEmployeePercent  Float @default(12.0)
+  pfWageCeilingPaise Int   @default(1500000) // ₹15,000 / month
+  pfAdminPercent     Float @default(0.5)
+  pfEdliPercent      Float @default(0.5)
+
+  // ESI Rules (ESI Act 1948)
+  esiEmployerPercent  Float @default(3.25)
+  esiEmployeePercent  Float @default(0.75)
+  esiWageCeilingPaise Int   @default(2100000) // ₹21,000 / month
+
+  // Statutory Bonus (Payment of Bonus Act 1965)
+  bonusEmployerPercent  Float @default(8.33)
+  bonusWageCeilingPaise Int   @default(700000) // ₹7,000 / month or min wage
+
+  // Gratuity provision
+  gratuityPercent Float @default(4.81) // 15 days / 26 days / 12 months = 4.81%
+
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AttendanceConflict {
+  id       String     @id @default(uuid())
+  workerId String
+  worker   Worker     @relation(fields: [workerId], references: [id])
+  siteId   String
+  site     ClientSite @relation(fields: [siteId], references: [id])
+  date     DateTime   @db.Date
+
+  serverStatus   AttendanceStatus
+  serverOtHours  Int              @default(0)
+  serverShift    String?          @default("General")
+  serverMarkedBy String?
+  serverMarkedAt DateTime         @default(now())
+
+  clientStatus   AttendanceStatus
+  clientOtHours  Int              @default(0)
+  clientShift    String?          @default("General")
+  clientMarkedBy String?
+  clientMarkedAt DateTime
+
+  resolved         Boolean           @default(false)
+  chosenResolution String? // SERVER_WINS | CLIENT_WINS | CUSTOM
+  resolvedStatus   AttendanceStatus?
+  resolvedOtHours  Int?
+  resolutionNotes  String?
+  resolvedByUserId String?
+  resolvedAt       DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([workerId, date])
+  @@index([siteId, date, resolved])
+}
+
+model ImportBatch {
+  id               String    @id @default(uuid())
+  entityType       String // CLIENTS_AND_SITES | WORKERS | RATE_CARDS | PURCHASE_ORDERS | ADVANCES | INVOICES | LEAVES | ATTENDANCE
+  fileName         String
+  totalRows        Int       @default(0)
+  successfulRows   Int       @default(0)
+  failedRows       Int       @default(0)
+  status           String    @default("COMMITTED") // PREVIEW | COMMITTED | ROLLED_BACK
+  importedById     String?
+  createdRecordIds String // JSON string array of IDs: ["id-1", "id-2"]
+  summaryNotes     String?
+  createdAt        DateTime  @default(now())
+  rolledBackAt     DateTime?
+  rolledBackBy     String?
+}
+
+model RuleConfirmation {
+  id                  String    @id @default(uuid())
+  ruleKey             String    @unique
+  category            String // STATUTORY_CA | COMPANY_POLICY_OWNER
+  title               String
+  description         String
+  currentValue        String
+  requiredRole        String // CA | OWNER
+  isConfirmed         Boolean   @default(false)
+  confirmedByName     String?
+  confirmedByLicense  String?
+  confirmedByUserId   String?
+  confirmedByUserName String?
+  confirmedByUserRole String?
+  proofFileUrl        String?
+  proofFileName       String?
+  confirmedAt         DateTime?
+  notes               String?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model ReconciliationBatch {
+  id                String   @id @default(uuid())
+  type              String // PAYROLL | INVOICE
+  month             String
+  clientId          String?
+  totalSystemAmount Float
+  totalClientAmount Float
+  differenceAmount  Float
+  matchedCount      Int      @default(0)
+  discrepancyCount  Int      @default(0)
+  comparisonData    String // JSON string
+  uploadedBy        String?
+  createdAt         DateTime @default(now())
+}

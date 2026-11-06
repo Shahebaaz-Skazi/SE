@@ -1,0 +1,2 @@
+ALTER TABLE "QuotationLineItem"
+ADD COLUMN "workerRatePerDayPaise" INTEGER NOT NULL DEFAULT 0;

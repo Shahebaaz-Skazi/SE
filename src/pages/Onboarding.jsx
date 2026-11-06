@@ -1,24 +1,37 @@
-import React, { useState } from 'react';
-import { Badge, Modal, Input, Select, SectionHeader, formatCurrency, formatDate } from '../components/UI/index.jsx';
-import { ONBOARDING as INITIAL_ONBOARDING, WORKERS as INITIAL_WORKERS, COMPANY } from '../data/dummyData.js';
+import React, { useState, useEffect } from 'react';
+import api from '../api/client';
+import { Badge, Modal, Input, Select, SectionHeader, formatCurrency, formatDate, ContextActionHeader, WorkspaceTabs } from '../components/UI/index.jsx';
+import { useToast } from '../context/ToastContext.jsx';
+import QuickVerificationWorkspace from '../components/QuickVerificationWorkspace.jsx';
+import { BadgeCheck, FileCheck2, UserRound } from 'lucide-react';
+
+const COMPANY = {
+  name: 'Sonali Enterprises',
+  address: 'Gat No. 1323, Yashwant Colony, Morewasti, Sane Chowk, Near Sai Mandir, Chikhali, Pune - 411062, Maharashtra',
+  gst: '27GFYPS8107D1ZR',
+  phone: '(020) 66305559',
+  email: 'sonalient10@gmail.com',
+};
 
 const SKILLS = ['Welding', 'Fitter', 'Electrician', 'Helper', 'Painter', 'CNC Operator', 'Turner', 'Forklift Operator', 'Quality Inspector'];
 const DEPARTMENTS = ['Assembly', 'Fabrication', 'Electrical', 'General', 'Finishing', 'Machining', 'Logistics', 'Quality'];
 
 const STEP_TITLES = [
   { id: 1, title: 'Basic Info', icon: '👤' },
-  { id: 2, title: 'Documents', icon: '📄' },
-  { id: 3, title: 'Medical', icon: '🏥' },
-  { id: 4, title: 'Police Check', icon: '🛡️' },
+  { id: 2, title: 'Verification', icon: '📄' },
   { id: 5, title: 'Final Review', icon: '✅' },
 ];
 
 export default function Onboarding() {
-  const [onboardingList, setOnboardingList] = useState(INITIAL_ONBOARDING);
+  const toast = useToast();
+  const [onboardingList, setOnboardingList] = useState([]);
   const [selectedRecord, setSelectedRecord] = useState(null);
+  const [quickVerifyCandidate, setQuickVerifyCandidate] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [filterStatus, setFilterStatus] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [supervisors, setSupervisors] = useState([]);
+  const [hospitals, setHospitals] = useState([]);
   
   // Modals
   const [showSendModal, setShowSendModal] = useState(false);
@@ -27,8 +40,42 @@ export default function Onboarding() {
   const [activationSuccess, setActivationSuccess] = useState('');
 
   // Digital Form Share Link
-  const shareToken = "TKN-2847";
-  const shareUrl = `https://app.sonalienterprises.in/onboard/${shareToken}`;
+  const [shareUrl, setShareUrl] = useState(() => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000';
+    return `${origin}/self-service?token=TKN-DEMO-2847`;
+  });
+
+  const handleGenerateShareLink = async (targetCandidate) => {
+    try {
+      const res = await api.post('/self-service/generate-link', {
+        targetType: 'WORKER',
+        targetId: targetCandidate?.id || 'candidate-1',
+        label: `Onboarding: ${targetCandidate?.name || 'Worker Candidate'}`,
+      });
+      if (res.data?.token) {
+        const origin = window.location.origin;
+        setShareUrl(`${origin}/self-service?token=${res.data.token}`);
+      }
+    } catch {
+      const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000';
+      setShareUrl(`${origin}/self-service?token=TKN-DEMO-2847`);
+    }
+    setShowSendModal(true);
+  };
+
+  useEffect(() => {
+    Promise.all([
+      api.get('/workforce/onboarding/candidates').catch(() => ({ data: [] })),
+      api.get('/workforce/supervisors').catch(() => ({ data: [] })),
+      api.get('/workforce/hospitals').catch(() => ({ data: [] })),
+    ]).then(([candRes, supRes, hospRes]) => {
+      if (candRes.data && Array.isArray(candRes.data) && candRes.data.length > 0) {
+        setOnboardingList(candRes.data);
+      }
+      setSupervisors(supRes.data || []);
+      setHospitals(hospRes.data || []);
+    });
+  }, []);
 
   const filtered = onboardingList.filter(item => {
     const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -48,6 +95,10 @@ export default function Onboarding() {
       gender: 'Male',
       emergencyName: '',
       emergencyPhone: '',
+      emergencyRelationship: 'Father',
+      emergencySecondaryPhone: '',
+      responsibleSupervisorId: supervisors[0]?.id || 'usr-4',
+      responsibleSupervisorName: supervisors[0]?.name || 'Kiran Supervisor',
       skill: 'Welding',
       expectedWage: 750,
       department: 'Assembly',
@@ -60,11 +111,16 @@ export default function Onboarding() {
         pan: 'Pending',
         photo: 'Pending',
         passbook: 'Pending',
+        leavingCertificate: 'Pending',
+        noc: 'Pending',
         experience: 'Pending',
       },
+      uploadedDocuments: [],
       medical: {
         date: new Date().toISOString().split('T')[0],
-        center: 'Apex Occupational Health Center, Chinchwad',
+        center: 'Aditya Birla Memorial Hospital, Chinchwad',
+        hospitalId: 'hosp-abmh-1',
+        doctorRegNo: 'MMC/REG/ABMH-9941',
         result: 'Pending',
         remarks: '',
       },
@@ -78,9 +134,10 @@ export default function Onboarding() {
     setCurrentStep(1);
   };
 
+
   const handleSelectRecord = (rec) => {
     setSelectedRecord(rec);
-    setCurrentStep(rec.currentStep || 1);
+    setCurrentStep([3, 4].includes(rec.currentStep) ? 2 : rec.currentStep || 1);
   };
 
   const updateRecordField = (updater) => {
@@ -123,41 +180,47 @@ export default function Onboarding() {
     });
   };
 
-  const handleActivateWorker = () => {
+  const handleActivateWorker = async () => {
     if (!selectedRecord) return;
 
-    const newWorkerId = `SE-${String(INITIAL_WORKERS.length + 1).padStart(3, '0')}`;
-    const newWorkerObj = {
-      id: newWorkerId,
-      name: selectedRecord.name,
-      phone: selectedRecord.phone,
-      skill: selectedRecord.skill,
-      dailyWage: selectedRecord.expectedWage,
-      status: 'Active',
-      joiningDate: new Date().toISOString().split('T')[0],
-      daysWorked: 0,
-      department: selectedRecord.department,
-    };
+    try {
+      const directRes = await api.post('/workers', {
+        name: selectedRecord.name,
+        phone: selectedRecord.phone,
+        skill: selectedRecord.skill,
+        skillCategory: selectedRecord.skill,
+        dailyWage: selectedRecord.expectedWage,
+        dailyWagePaise: Number(selectedRecord.expectedWage) * 100,
+        department: selectedRecord.department,
+        responsibleSupervisorId: selectedRecord.responsibleSupervisorId,
+        responsibleSupervisorName: selectedRecord.responsibleSupervisorName,
+        uploadedDocuments: selectedRecord.uploadedDocuments || [],
+      });
+      const worker = directRes.data;
 
-    INITIAL_WORKERS.push(newWorkerObj);
+      const assignedId = worker?.workerId || worker?.id || `SE-${String(Date.now()).slice(-3)}`;
 
-    updateRecordField(prev => ({
-      ...prev,
-      status: 'Activated',
-      currentStep: 5,
-    }));
+      updateRecordField(prev => ({
+        ...prev,
+        status: 'Activated',
+        currentStep: 5,
+        activatedWorkerId: assignedId,
+      }));
 
-    setActivationSuccess(`🎉 Worker ${selectedRecord.name} activated successfully as ${newWorkerId}! Added to Worker Management.`);
-    setTimeout(() => setActivationSuccess(''), 5000);
+      setActivationSuccess(`Worker ${selectedRecord.name} was added as ${assignedId} and is awaiting recorded verification before deployment.`);
+      setTimeout(() => setActivationSuccess(''), 5000);
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'Failed to activate worker');
+    }
   };
 
   const isMedicalUnfit = selectedRecord?.medical?.result === 'Unfit';
   const isPoliceRejected = selectedRecord?.police?.status === 'Rejected';
   const isBlocked = isMedicalUnfit || isPoliceRejected;
 
-  const allDocsReady = selectedRecord && Object.entries(selectedRecord.documents)
-    .filter(([k]) => k !== 'experience')
-    .every(([_, v]) => v === 'Verified' || v === 'Uploaded');
+  const requiredVerificationDocuments = ['aadhaar', 'pan', 'photo', 'passbook'];
+  const allDocsReady = selectedRecord && requiredVerificationDocuments
+    .every(documentKey => ['Verified', 'Uploaded'].includes(selectedRecord.documents?.[documentKey]));
 
   const medicalReady = selectedRecord?.medical?.result === 'Fit';
   const policeReady = selectedRecord?.police?.status === 'Cleared';
@@ -170,55 +233,60 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="pb-20 md:pb-0">
-      <SectionHeader
-        title="Worker Onboarding"
-        subtitle="Manage end-to-end recruitment, document collection, verifications & worker activation"
-        action={
-          <div className="flex gap-2">
-            <button
-              className="btn-outline rounded-lg px-3 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-              onClick={() => setShowSendModal(true)}
-            >
-              <span>📲</span> Send Form
-            </button>
-            <button
-              className="btn-gold rounded-lg px-4 py-2 text-xs font-bold flex items-center gap-2 cursor-pointer"
-              onClick={handleStartNew}
-            >
-              <span>+</span> New Onboarding
-            </button>
-          </div>
+    <div className="space-y-6 pb-20 md:pb-6 text-xs">
+      {/* Context Action Header: Where am I? What needs attention? What should I do next? */}
+      <ContextActionHeader
+        title="Worker Onboarding & Joining Pipeline"
+        where="Collect recruit identity (Aadhaar QR, bank passbook), hospital fitness certificates, and police verification to activate workers onto the shop floor."
+        needsAttention={
+          onboardingList.filter(c => c.status !== 'Activated').length > 0
+            ? `${onboardingList.filter(c => c.status !== 'Activated').length} candidate${onboardingList.filter(c => c.status !== 'Activated').length > 1 ? 's' : ''} currently undergoing onboarding and KYC clearance.`
+            : 'All recruited workers have been fully verified and activated.'
         }
+        nextAction={
+          onboardingList.filter(c => c.status === 'In Progress').length > 0
+            ? "Review pending documents and hospital fitness results to approve candidate activation."
+            : "Add a new candidate or share digital joining link via WhatsApp."
+        }
+        severity={onboardingList.filter(c => c.status === 'Blocked').length > 0 ? "danger" : onboardingList.filter(c => c.status !== 'Activated').length > 0 ? "warning" : "info"}
+        primaryActionLabel="+ Add New Worker"
+        onPrimaryAction={handleStartNew}
+        secondaryActionLabel="📲 Share WhatsApp Form Link"
+        onSecondaryAction={() => handleGenerateShareLink(selectedRecord)}
       />
 
       {activationSuccess && (
-        <div className="glass-card rounded-xl p-4 mb-5 border-l-4 border-l-emerald-500 bg-emerald-50 text-emerald-800 font-semibold text-xs fade-in flex items-center justify-between">
-          <span>{activationSuccess}</span>
-          <button onClick={() => setActivationSuccess('')} className="text-emerald-700 font-bold ml-2">×</button>
+        <div className="glass-card rounded-2xl p-4 border border-emerald-300 bg-emerald-50/95 text-emerald-900 font-bold text-xs flex items-center justify-between shadow-xs animate-in fade-in slide-in-from-top-2 duration-200">
+          <div className="flex items-center gap-2">
+            <span className="text-emerald-600 text-sm">✓</span>
+            <span>{activationSuccess}</span>
+          </div>
+          <button onClick={() => setActivationSuccess('')} className="text-emerald-700 hover:text-emerald-900 font-bold ml-2 cursor-pointer text-base">×</button>
         </div>
       )}
 
       {/* Main Container: List view or Active Stepper */}
       {!selectedRecord ? (
-        <>
+        <div className="space-y-5">
           {/* Filters & Search */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-5 fade-in-1">
-            <div className="flex-1">
+          <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
+            <div className="w-full sm:max-w-md">
               <input
-                className="form-input rounded-xl px-4 py-2.5 text-xs w-full bg-white border border-slate-300 text-slate-900"
-                placeholder="🔍 Search candidate by name, phone, or ID..."
+                className="w-full px-4 py-2.5 bg-white/80 border border-slate-200/80 rounded-full text-xs font-medium text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-[#012737]/20 focus:border-[#012737] transition-all shadow-xs"
+                placeholder="🔍 Search worker by name, phone, or ID..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
               />
             </div>
-            <div className="flex gap-2 flex-wrap">
+            <div className="p-1 bg-white/60 backdrop-blur-md rounded-full border border-white/80 inline-flex shadow-xs gap-1 flex-wrap">
               {['All', 'In Progress', 'Blocked', 'Completed', 'Activated'].map(s => (
                 <button
                   key={s}
                   onClick={() => setFilterStatus(s)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    filterStatus === s ? 'bg-slate-900 text-white shadow-xs' : 'btn-outline'
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    filterStatus === s 
+                      ? 'bg-[#012737] text-white shadow-md shadow-[#012737]/20' 
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                   }`}
                 >
                   {s}
@@ -228,60 +296,71 @@ export default function Onboarding() {
           </div>
 
           {/* Onboarding List Table */}
-          <div className="glass-card rounded-xl overflow-hidden border border-slate-200 bg-white fade-in-2">
+          <div className="glass-card overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="data-table w-full min-w-[700px]">
+              <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr>
-                    <th className="text-left">Candidate Name</th>
-                    <th className="text-left">Phone & Role</th>
-                    <th className="text-center">Current Step</th>
-                    <th className="text-center">Overall Status</th>
-                    <th className="text-right">Started</th>
-                    <th className="text-center">Action</th>
+                  <tr className="bg-[#012737]/5 border-b border-slate-100 text-[#012737] font-bold uppercase tracking-wider text-[10px]">
+                    <th className="p-3.5">Candidate Name</th>
+                    <th className="p-3.5">Phone & Role</th>
+                    <th className="p-3.5 text-center">Current Step</th>
+                    <th className="p-3.5 text-center">Overall Status</th>
+                    <th className="p-3.5 text-right">Started</th>
+                    <th className="p-3.5 text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-slate-100">
                   {filtered.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="text-center py-10 text-slate-400 text-xs font-medium">
+                      <td colSpan={6} className="text-center py-12 text-slate-400 text-xs font-medium">
                         No onboarding records found
                       </td>
                     </tr>
                   ) : filtered.map(rec => (
-                    <tr key={rec.id} className="cursor-pointer hover:bg-slate-50" onClick={() => handleSelectRecord(rec)}>
-                      <td>
-                        <div className="font-bold text-slate-900 text-xs">{rec.name || 'Unnamed Candidate'}</div>
-                        <div className="text-[11px] text-slate-500 font-mono">{rec.id}</div>
+                    <tr key={rec.id} className="hover:bg-white/70 transition-colors cursor-pointer" onClick={() => handleSelectRecord(rec)}>
+                      <td className="p-3.5">
+                        <div className="font-black text-[#012737] text-xs">{rec.name || 'Unnamed Candidate'}</div>
+                        <div className="text-[10px] text-slate-400 font-mono">{rec.id}</div>
                       </td>
-                      <td>
-                        <div className="text-xs text-slate-800 font-semibold">{rec.skill}</div>
-                        <div className="text-[11px] text-slate-500 font-mono">{rec.phone}</div>
+                      <td className="p-3.5">
+                        <div className="text-xs text-slate-800 font-bold">{rec.skill}</div>
+                        <div className="text-[10px] text-slate-500 font-mono">{rec.phone}</div>
                       </td>
-                      <td className="text-center font-medium text-xs">
-                        <span className="bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full text-slate-700 text-[11px]">
-                          Step {rec.currentStep || 1}/5: {STEP_TITLES[(rec.currentStep || 1) - 1]?.title}
+                      <td className="p-3.5 text-center font-medium text-xs">
+                        <span className="bg-white/80 border border-slate-200/80 px-3 py-1 rounded-full text-slate-700 text-[11px] font-bold shadow-xs">
+                          Step {Math.max(0, STEP_TITLES.findIndex(step => step.id === ([3, 4].includes(rec.currentStep) ? 2 : rec.currentStep || 1)) + 1)}/3: {STEP_TITLES.find(step => step.id === ([3, 4].includes(rec.currentStep) ? 2 : rec.currentStep || 1))?.title}
                         </span>
                       </td>
-                      <td className="text-center">
-                        <span className={`badge ${
-                          rec.status === 'Activated' ? 'badge-green' :
-                          rec.status === 'Completed' ? 'badge-green' :
-                          rec.status === 'Blocked' ? 'badge-red' : 'badge-yellow'
+                      <td className="p-3.5 text-center">
+                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                          rec.status === 'Activated' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/80' :
+                          rec.status === 'Completed' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/80' :
+                          rec.status === 'Blocked' ? 'bg-rose-50 text-rose-800 border border-rose-200/80' : 
+                          'bg-amber-50 text-amber-800 border border-amber-200/80'
                         }`}>
                           {rec.status}
                         </span>
                       </td>
-                      <td className="text-right text-xs font-medium text-slate-500">
+                      <td className="p-3.5 text-right text-xs font-medium text-slate-500">
                         {rec.daysStarted} days ago
                       </td>
-                      <td className="text-center" onClick={e => e.stopPropagation()}>
-                        <button
-                          className="btn-gold rounded-lg px-3 py-1 text-xs font-bold"
-                          onClick={() => handleSelectRecord(rec)}
-                        >
-                          {rec.status === 'Activated' ? 'View Summary' : 'Continue Stepper →'}
-                        </button>
+                      <td className="p-3.5 text-center" onClick={e => e.stopPropagation()}>
+                        <div className="flex items-center justify-center gap-2">
+                          <button
+                            type="button"
+                            className="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-full text-xs font-bold shadow-xs cursor-pointer transition-all flex items-center gap-1"
+                            onClick={(e) => { e.stopPropagation(); setQuickVerifyCandidate(rec); }}
+                            title="Open Quick Manual Verification Workspace"
+                          >
+                            <span>⚡ Verify</span>
+                          </button>
+                          <button
+                            className="px-4 py-1.5 bg-[#012737] hover:bg-[#011E2A] text-white rounded-full text-xs font-bold shadow-sm shadow-[#012737]/20 cursor-pointer transition-all"
+                            onClick={() => handleSelectRecord(rec)}
+                          >
+                            {rec.status === 'Activated' ? 'View Summary' : 'Continue Stepper →'}
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -289,57 +368,52 @@ export default function Onboarding() {
               </table>
             </div>
           </div>
-        </>
+        </div>
       ) : (
         /* STEPPER VIEW FOR SELECTED CANDIDATE */
-        <div className="fade-in">
+        <div className="space-y-5">
           {/* Header Action Bar */}
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between">
             <button
               onClick={() => setSelectedRecord(null)}
-              className="text-xs text-slate-700 hover:text-slate-900 font-semibold flex items-center gap-1.5 cursor-pointer bg-white border border-slate-300 px-3 py-1.5 rounded-lg shadow-xs"
+              className="text-xs text-slate-700 hover:text-slate-900 font-bold flex items-center gap-2 cursor-pointer bg-white/80 hover:bg-white border border-slate-200 px-4 py-2 rounded-full shadow-xs transition-all"
             >
-              ← Back to Onboarding List
+              <span>←</span>
+              <span>Back to Onboarding List</span>
             </button>
-            <div className="flex items-center gap-2">
-              <span className={`badge ${
-                selectedRecord.status === 'Activated' ? 'badge-green' :
-                selectedRecord.status === 'Completed' ? 'badge-green' :
-                selectedRecord.status === 'Blocked' ? 'badge-red' : 'badge-yellow'
+            <div className="flex items-center gap-2.5">
+              <span className={`px-3 py-1 rounded-full text-xs font-bold ${
+                selectedRecord.status === 'Activated' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/80' :
+                selectedRecord.status === 'Completed' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/80' :
+                selectedRecord.status === 'Blocked' ? 'bg-rose-50 text-rose-800 border border-rose-200/80' : 
+                'bg-amber-50 text-amber-800 border border-amber-200/80'
               }`}>
                 {selectedRecord.status}
               </span>
-              <span className="font-mono text-xs text-slate-500 font-bold">{selectedRecord.id}</span>
+              <span className="font-mono text-xs text-[#012737] font-black bg-white/80 px-3 py-1 rounded-full border border-slate-200/80">{selectedRecord.id}</span>
             </div>
           </div>
 
-          {/* Stepper Progress Bar Header */}
-          <div className="glass-card rounded-xl p-4 mb-6 border-t-2 border-t-slate-900 bg-white">
-            <div className="grid grid-cols-5 gap-2 text-center">
-              {STEP_TITLES.map((step) => {
-                const isDone = currentStep > step.id;
-                const isCurrent = currentStep === step.id;
-                return (
-                  <button
-                    key={step.id}
-                    onClick={() => setCurrentStep(step.id)}
-                    className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-all cursor-pointer ${
-                      isCurrent ? 'bg-slate-900 text-white font-bold shadow-xs' :
-                      isDone ? 'text-emerald-700 hover:bg-slate-50 font-semibold' : 'text-slate-400 hover:bg-slate-50'
-                    }`}
-                  >
-                    <span className="text-lg">
-                      {isDone ? '✓' : step.icon}
-                    </span>
-                    <span className="text-[11px] font-medium hidden sm:inline">{step.title}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="progress-bar mt-3 bg-slate-100">
-              <div className="progress-fill bg-slate-900" style={{ width: `${(currentStep / 5) * 100}%` }} />
-            </div>
-          </div>
+          <WorkspaceTabs
+            title="Onboarding workflow"
+            description="Complete each stage in sequence; final activation opens only after the required checks are cleared."
+            value={currentStep}
+            onChange={setCurrentStep}
+            items={STEP_TITLES.map((step) => {
+              const activeStepIndex = STEP_TITLES.findIndex(item => item.id === currentStep);
+              const stepIndex = STEP_TITLES.findIndex(item => item.id === step.id);
+              const isDone = activeStepIndex > stepIndex;
+              const canOpenStep = step.id === 1 || step.id === 2 || (step.id === 5 && canActivate);
+              return {
+                value: step.id,
+                label: step.title,
+                description: isDone ? 'Completed' : step.id === 5 ? 'Approval and worker ID' : step.id === 2 ? 'Documents, medical and police' : 'Candidate profile and role',
+                icon: step.id === 1 ? UserRound : step.id === 2 ? FileCheck2 : BadgeCheck,
+                badge: isDone ? 'Done' : step.id === currentStep ? 'In progress' : undefined,
+                disabled: !canOpenStep,
+              };
+            })}
+          />
 
           {/* Blocked Alert Banner */}
           {isBlocked && (
@@ -394,19 +468,77 @@ export default function Onboarding() {
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-4">
                 <Input
-                  label="Emergency Contact Person Name"
-                  placeholder="e.g., Ramesh More (Father)"
+                  label="Emergency Contact Person *"
+                  placeholder="e.g. Ramesh More"
                   value={selectedRecord.emergencyName}
                   onChange={e => updateRecordField({ emergencyName: e.target.value })}
                 />
+                <Select
+                  label="Relationship *"
+                  value={selectedRecord.emergencyRelationship || 'Father'}
+                  onChange={e => updateRecordField({ emergencyRelationship: e.target.value })}
+                >
+                  <option value="Father">Father</option>
+                  <option value="Mother">Mother</option>
+                  <option value="Spouse">Spouse</option>
+                  <option value="Brother">Brother</option>
+                  <option value="Sister">Sister</option>
+                  <option value="Relative">Relative</option>
+                  <option value="Friend">Neighbor / Friend</option>
+                </Select>
                 <Input
-                  label="Emergency Contact Phone"
-                  placeholder="10-digit emergency number"
+                  label="Primary Emergency Phone *"
+                  placeholder="10-digit mobile"
                   value={selectedRecord.emergencyPhone}
                   onChange={e => updateRecordField({ emergencyPhone: e.target.value })}
                 />
+                <Input
+                  label="Secondary Phone (Optional)"
+                  placeholder="Alternate phone"
+                  value={selectedRecord.emergencySecondaryPhone || ''}
+                  onChange={e => updateRecordField({ emergencySecondaryPhone: e.target.value })}
+                />
+              </div>
+
+              {/* Supervisor & Recruiter Attribution Row */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 p-3.5 bg-slate-50 border border-slate-200/80 rounded-xl">
+                <div>
+                  <label className="block text-slate-700 font-bold mb-1 text-xs">
+                    Responsible Operational Supervisor *
+                  </label>
+                  <select
+                    value={selectedRecord.responsibleSupervisorId || ''}
+                    onChange={e => {
+                      const sup = supervisors.find(s => s.id === e.target.value);
+                      updateRecordField({
+                        responsibleSupervisorId: e.target.value,
+                        responsibleSupervisorName: sup?.name || 'Supervisor',
+                      });
+                    }}
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none"
+                  >
+                    {supervisors.map(s => (
+                      <option key={s.id} value={s.id}>{s.name} ({s.email})</option>
+                    ))}
+                  </select>
+                  <span className="text-[10px] text-slate-400 mt-1 block">
+                    Supervisor responsible for daily attendance, safety and site deployment.
+                  </span>
+                </div>
+
+                <div className="p-2.5 bg-white rounded-lg border border-slate-200 text-xs">
+                  <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                    Permanent Recruiter Attribution
+                  </span>
+                  <span className="font-bold text-indigo-700 block mt-0.5">
+                    Logged-in User Session (Server Attributed)
+                  </span>
+                  <span className="text-[10px] text-slate-500 block mt-0.5">
+                    Recruiter credit is permanently locked to your authenticated session on submission.
+                  </span>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -443,50 +575,156 @@ export default function Onboarding() {
                   Save & Proceed to Documents →
                 </button>
               </div>
+
             </div>
           )}
 
-          {/* STEP 2 CONTENT: DOCUMENTS */}
+          {/* STEP 2 CONTENT: DOCUMENTS & AUTOMATED KYC VERIFICATION */}
           {currentStep === 2 && (
             <div className="glass-card rounded-xl p-6 fade-in border-t-2 border-t-slate-900 bg-white">
-              <h3 className="text-base font-bold text-slate-900 mb-1">Step 2 — Document Collection Checklist</h3>
-              <p className="text-xs text-slate-500 mb-6 font-medium">Verify or upload candidate KYC and banking documentation</p>
-
-              <div className="flex flex-col gap-3 mb-6">
-                {[
-                  { key: 'aadhaar', label: 'Aadhaar Card (Mandatory KYC)' },
-                  { key: 'pan', label: 'PAN Card (Tax Verification)' },
-                  { key: 'photo', label: 'Passport Size Photograph' },
-                  { key: 'passbook', label: 'Bank Passbook / Cancelled Cheque' },
-                  { key: 'experience', label: 'Previous Work Experience Letter (Optional)' },
-                ].map(doc => {
-                  const status = selectedRecord.documents?.[doc.key] || 'Pending';
-                  return (
-                    <div key={doc.key} className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                      <div>
-                        <div className="text-xs font-bold text-slate-900">{doc.label}</div>
-                        <div className="text-[11px] text-slate-500 font-medium">Click button to toggle status</div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className={`badge ${
-                          status === 'Verified' ? 'badge-green' :
-                          status === 'Uploaded' ? 'badge-blue' : 'badge-gray'
-                        }`}>
-                          {status}
-                        </span>
-                        <button
-                          className="btn-outline rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer"
-                          onClick={() => handleDocToggle(doc.key)}
-                        >
-                          Change Status
-                        </button>
-                      </div>
+              <div className="mb-6">
+                <h3 className="text-base font-bold text-slate-900 mb-1">Step 2 — Worker KYC & Credential Verification</h3>
+                <p className="text-xs text-slate-500 font-medium">
+                  Complete document KYC, medical fitness, and police clearance in one compliance workspace before final review.
+                </p>
+              </div>
+              {/* Quick Verification Launcher Card */}
+              <div className="hidden" aria-hidden="true">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-base flex-shrink-0 shadow-xs">
+                    ⚡
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold flex items-center gap-2">
+                      <span>Quick Manual Verification Workspace</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-mono">1-Click Portal Flow</span>
                     </div>
-                  );
-                })}
+                    <div className="text-[11px] text-slate-300">
+                      Directly launch UIDAI, Income Tax & Parivahan official portals and record verified checks in seconds.
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setQuickVerifyCandidate(selectedRecord)}
+                  className="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0"
+                >
+                  <span>Launch Quick Workspace →</span>
+                </button>
               </div>
 
-              <div className="flex justify-between">
+              <QuickVerificationWorkspace
+                worker={selectedRecord}
+                inline
+                returnLabel="Back to Basic Info"
+                onClose={() => setCurrentStep(1)}
+                medical={selectedRecord.medical}
+                police={selectedRecord.police}
+                hospitals={hospitals}
+                onMedicalChange={(changes) => updateRecordField(prev => ({ ...prev, medical: { ...prev.medical, ...changes } }))}
+                onMedicalResult={handleMedicalResult}
+                onPoliceChange={(changes) => updateRecordField(prev => ({ ...prev, police: { ...prev.police, ...changes } }))}
+                onPoliceStatus={handlePoliceStatus}
+                onVerificationStateChange={(documentType, status) => {
+                  const documentKeyByType = {
+                    AADHAAR: 'aadhaar',
+                    PAN: 'pan',
+                    BANK_ACCOUNT: 'passbook',
+                    PHOTOGRAPH: 'photo',
+                  };
+                  const documentKey = documentKeyByType[documentType];
+                  if (!documentKey) return;
+                  updateRecordField(prev => ({
+                    ...prev,
+                    documents: {
+                      ...prev.documents,
+                      [documentKey]: status === 'VERIFIED' ? 'Verified' : status === 'FAILED' ? 'Rejected' : 'Pending',
+                    },
+                  }));
+                }}
+                uploadedDocuments={selectedRecord.uploadedDocuments || []}
+                onDocumentsChange={(uploadedDocuments) => updateRecordField({ uploadedDocuments })}
+                onVerificationComplete={() => {
+                  updateRecordField(prev => ({
+                    ...prev,
+                    documents: {
+                      ...prev.documents,
+                      aadhaar: 'Verified',
+                      pan: 'Verified',
+                      bank: 'Verified',
+                      passbook: 'Verified',
+                      photo: 'Verified',
+                    },
+                  }));
+                  updateRecordField(prev => ({ ...prev, currentStep: 5 }));
+                  setCurrentStep(5);
+                }}
+              />
+
+              <div className="hidden" aria-hidden="true">
+                <section className="rounded-2xl border border-sky-200 bg-sky-50/60 p-5 space-y-4" aria-labelledby="medical-clearance-title">
+                  <div>
+                    <h4 id="medical-clearance-title" className="text-sm font-extrabold text-slate-900">Medical fitness clearance</h4>
+                    <p className="text-[11px] text-slate-600 mt-1">Record the approved clinic assessment before worker activation.</p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <Input label="Examination date" type="date" value={selectedRecord.medical?.date || ''} onChange={e => updateRecordField(prev => ({ ...prev, medical: { ...prev.medical, date: e.target.value } }))} />
+                    <Select
+                      label="Approved hospital"
+                      value={selectedRecord.medical?.hospitalId || ''}
+                      onChange={e => {
+                        const hospital = hospitals.find(item => item.id === e.target.value);
+                        updateRecordField(prev => ({
+                          ...prev,
+                          medical: {
+                            ...prev.medical,
+                            hospitalId: e.target.value,
+                            center: hospital ? `${hospital.name}, ${hospital.location}` : e.target.value,
+                            doctorRegNo: hospital?.registrationNo || prev.medical?.doctorRegNo || '',
+                          },
+                        }));
+                      }}
+                    >
+                      <option value="">Select approved hospital</option>
+                      {hospitals.map(hospital => <option key={hospital.id} value={hospital.id}>{hospital.name}</option>)}
+                    </Select>
+                  </div>
+                  <Input label="Doctor registration number" value={selectedRecord.medical?.doctorRegNo || ''} onChange={e => updateRecordField(prev => ({ ...prev, medical: { ...prev.medical, doctorRegNo: e.target.value } }))} />
+                  <div>
+                    <div className="text-[11px] font-bold text-slate-700 mb-2">Fitness decision</div>
+                    <div className="flex flex-wrap gap-2">
+                      {['Fit', 'Pending', 'Unfit'].map(result => (
+                        <button key={result} type="button" onClick={() => handleMedicalResult(result)} className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${selectedRecord.medical?.result === result ? (result === 'Fit' ? 'bg-emerald-600 border-emerald-600 text-white' : result === 'Unfit' ? 'bg-rose-600 border-rose-600 text-white' : 'bg-amber-500 border-amber-500 text-white') : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
+                          {result}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+
+                <section className="rounded-2xl border border-violet-200 bg-violet-50/60 p-5 space-y-4" aria-labelledby="police-clearance-title">
+                  <div>
+                    <h4 id="police-clearance-title" className="text-sm font-extrabold text-slate-900">Police clearance</h4>
+                    <p className="text-[11px] text-slate-600 mt-1">Record acknowledgement and security background-check outcome.</p>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <Input label="Submitted date" type="date" value={selectedRecord.police?.submittedDate || ''} onChange={e => updateRecordField(prev => ({ ...prev, police: { ...prev.police, submittedDate: e.target.value } }))} />
+                    <Input label="Acknowledgement reference" value={selectedRecord.police?.refNo || ''} onChange={e => updateRecordField(prev => ({ ...prev, police: { ...prev.police, refNo: e.target.value } }))} />
+                  </div>
+                  <div>
+                    <div className="text-[11px] font-bold text-slate-700 mb-2">Background-check status</div>
+                    <div className="flex flex-wrap gap-2">
+                      {['Cleared', 'Pending', 'Rejected'].map(status => (
+                        <button key={status} type="button" onClick={() => handlePoliceStatus(status)} className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${selectedRecord.police?.status === status ? (status === 'Cleared' ? 'bg-emerald-600 border-emerald-600 text-white' : status === 'Rejected' ? 'bg-rose-600 border-rose-600 text-white' : 'bg-amber-500 border-amber-500 text-white') : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
+                          {status}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div className="flex justify-between pt-6 mt-6 border-t border-slate-100">
                 <button
                   className="btn-outline rounded-lg px-4 py-2 text-xs font-bold cursor-pointer"
                   onClick={() => setCurrentStep(1)}
@@ -494,10 +732,12 @@ export default function Onboarding() {
                   ← Back to Step 1
                 </button>
                 <button
-                  className="btn-gold rounded-lg px-6 py-2.5 text-xs font-bold cursor-pointer"
+                  aria-label="Continue to Final Review"
+                  disabled={!canActivate}
+                  className="btn-gold step2-final-review rounded-lg px-6 py-2.5 text-xs font-bold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
                   onClick={() => {
-                    updateRecordField({ currentStep: 3 });
-                    setCurrentStep(3);
+                    updateRecordField({ currentStep: 5 });
+                    setCurrentStep(5);
                   }}
                 >
                   Proceed to Medical Check →
@@ -512,19 +752,56 @@ export default function Onboarding() {
               <h3 className="text-base font-bold text-slate-900 mb-1">Step 3 — Occupational Medical Verification</h3>
               <p className="text-xs text-slate-500 mb-6 font-medium">Industrial health assessment for workshop deployment</p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
                 <Input
-                  label="Medical Test Date"
+                  label="Medical Examination Date *"
                   type="date"
                   value={selectedRecord.medical?.date || ''}
                   onChange={e => updateRecordField(prev => ({ ...prev, medical: { ...prev.medical, date: e.target.value } }))}
                 />
+                <div>
+                  <label className="block text-slate-700 font-bold mb-1 text-xs">
+                    Approved Hospital / Clinic *
+                  </label>
+                  <select
+                    value={selectedRecord.medical?.hospitalId || ''}
+                    onChange={e => {
+                      const hosp = hospitals.find(h => h.id === e.target.value);
+                      updateRecordField(prev => ({
+                        ...prev,
+                        medical: {
+                          ...prev.medical,
+                          hospitalId: e.target.value,
+                          center: hosp ? `${hosp.name}, ${hosp.location}` : e.target.value,
+                          doctorRegNo: hosp?.registrationNo || prev.medical?.doctorRegNo || '',
+                        }
+                      }));
+                    }}
+                    className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-900 focus:outline-none"
+                  >
+                    <option value="">Select Company-Approved Hospital</option>
+                    {hospitals.map(h => (
+                      <option key={h.id} value={h.id}>{h.name} ({h.location})</option>
+                    ))}
+                  </select>
+                </div>
                 <Input
-                  label="Medical Examination Center Name"
-                  value={selectedRecord.medical?.center || ''}
-                  onChange={e => updateRecordField(prev => ({ ...prev, medical: { ...prev.medical, center: e.target.value } }))}
+                  label="Doctor MMC / MCI Reg. No."
+                  placeholder="e.g. MMC/REG/ABMH-9941"
+                  value={selectedRecord.medical?.doctorRegNo || ''}
+                  onChange={e => updateRecordField(prev => ({ ...prev, medical: { ...prev.medical, doctorRegNo: e.target.value } }))}
                 />
               </div>
+
+              <div className="p-3 bg-slate-50 border border-slate-200/80 rounded-xl mb-4 text-[11px] text-slate-600 flex items-center justify-between">
+                <span>
+                  🏥 <strong>Hospital Registry Check:</strong> Only medical fitness reports (Form 33) issued by accredited industrial clinics are accepted for client factory deployment.
+                </span>
+                <span className="font-mono text-emerald-700 font-bold">
+                  Accredited Registry
+                </span>
+              </div>
+
 
               <div className="mb-4">
                 <div className="text-xs text-slate-500 font-semibold tracking-wide mb-2">Medical Fitness Result *</div>
@@ -761,6 +1038,32 @@ export default function Onboarding() {
           </div>
         </div>
       </Modal>
+
+      {/* Unified Quick Manual Verification Workspace */}
+      {quickVerifyCandidate && (
+        <QuickVerificationWorkspace
+          worker={quickVerifyCandidate}
+          onClose={() => setQuickVerifyCandidate(null)}
+          uploadedDocuments={quickVerifyCandidate.uploadedDocuments || []}
+          onDocumentsChange={(uploadedDocuments) => {
+            const updatedCandidate = { ...quickVerifyCandidate, uploadedDocuments };
+            setQuickVerifyCandidate(updatedCandidate);
+            setOnboardingList(list => list.map(item => item.id === updatedCandidate.id ? updatedCandidate : item));
+            setSelectedRecord(current => current?.id === updatedCandidate.id ? updatedCandidate : current);
+          }}
+          onVerificationComplete={(summary) => {
+            setOnboardingList(list =>
+              list.map(i => (i.id === quickVerifyCandidate.id ? { ...i, status: 'Completed' } : i))
+            );
+          }}
+          onNavigateNextWorker={(nextId) => {
+            const next = onboardingList.find(i => i.id === nextId);
+            if (next) {
+              setQuickVerifyCandidate(next);
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

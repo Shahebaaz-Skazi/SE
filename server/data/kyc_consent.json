@@ -1,0 +1,13 @@
+{
+  "w-new-test": [
+    {
+      "id": "cst-1791879453542-596",
+      "workerId": "w-new-test",
+      "documentType": "PAN",
+      "consentGiven": true,
+      "purpose": "Verification of PAN for Sonali Enterprises employment on-boarding",
+      "timestamp": "2026-10-13T08:17:33.542Z",
+      "capturedByUserId": "u-hr-1"
+    }
+  ]
+}

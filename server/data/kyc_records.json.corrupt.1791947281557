@@ -1,0 +1,606 @@
+{
+  "w-1": [
+    {
+      "id": "kyc-w1-aadhaar",
+      "workerId": "w-1",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "XXXX-XXXX-1098",
+      "verifiedFields": {
+        "name": "Santosh Shinde",
+        "dob": "1988-06-15",
+        "gender": "Male",
+        "maskedAadhaar": "XXXX-XXXX-4589",
+        "state": "Maharashtra",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2026-10-14T02:46:29.868Z",
+      "auditTrail": [
+        {
+          "action": "VERIFICATION_SESSION_COMPLETED",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T02:46:32.312Z",
+          "details": "All mandatory worker KYC documents verified and deployment unlocked.",
+          "actorUserId": "u-owner-portal-1"
+        },
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T02:46:29.868Z",
+          "details": "Manual inspection recorded via Official Portal: Status=VERIFIED, Reason=Aadhaar XXXX-XXXX-1098 verified via UIDAI portal, Notes=Worker raw Aadhaar number is XXXX-XXXX-1098 and verified active., Ref=None",
+          "actorUserId": "u-audit-hr-1"
+        },
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T02:44:27.846Z",
+          "details": "Manual inspection recorded via Official Portal: Status=VERIFIED, Reason=Aadhaar XXXX-XXXX-1098 verified via UIDAI portal, Notes=Worker raw Aadhaar number is XXXX-XXXX-1098 and verified active., Ref=None",
+          "actorUserId": "u-audit-hr-1"
+        },
+        {
+          "action": "VERIFICATION_SESSION_COMPLETED",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:55:10.424Z",
+          "details": "All mandatory worker KYC documents verified and deployment unlocked.",
+          "actorUserId": "u-owner-portal-1"
+        },
+        {
+          "action": "VERIFICATION_SESSION_COMPLETED",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:54:30.216Z",
+          "details": "All mandatory worker KYC documents verified and deployment unlocked.",
+          "actorUserId": "u-owner-portal-1"
+        },
+        {
+          "action": "VERIFY_OFFLINE_QR",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-10T10:30:00Z",
+          "details": "Digital signature cryptographically validated via UIDAI offline certificate.",
+          "actorUserId": "u-owner-1"
+        }
+      ],
+      "manualReviewNotes": "Worker raw Aadhaar number is XXXX-XXXX-1098 and verified active.",
+      "reviewedByUserId": "u-audit-hr-1",
+      "reviewedAt": "2026-10-14T02:46:29.868Z",
+      "lastAttemptAt": "2026-10-14T02:46:29.868Z"
+    },
+    {
+      "id": "kyc-w1-bank",
+      "workerId": "w-1",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX4812",
+      "verifiedFields": {
+        "maskedAccount": "XXXXXX4812",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "beneficiaryName": "Santosh Shinde",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-10T10:35:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-10T10:35:00Z",
+          "details": "Penny-drop transfer completed. Account active and name matched 100%.",
+          "actorUserId": "u-owner-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w1-pan",
+      "workerId": "w-1",
+      "documentType": "PAN",
+      "status": "VERIFIED",
+      "provider": "NSDL_AUTHORIZED_WEBSERVICE",
+      "verificationMethod": "AUTHORIZED_WEBSERVICE",
+      "maskedIdentifier": "ABCPS1234K",
+      "verifiedFields": {
+        "panNumber": "ABCPS1234K",
+        "registeredName": "Santosh Shinde",
+        "status": "OPERATIVE_ACTIVE"
+      },
+      "verifiedAt": "2025-01-10T10:40:00Z",
+      "auditTrail": [
+        {
+          "action": "PAN_LOOKUP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-10T10:40:00Z",
+          "details": "PAN verified with Income Tax database.",
+          "actorUserId": "u-owner-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w1-photo",
+      "workerId": "w-1",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "verifiedAt": "2026-10-14T03:04:09.008Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T03:04:09.008Z",
+          "details": "Manual review status set to VERIFIED: Profile photo verified against physical badge",
+          "actorUserId": "u-hr-real-99"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T14:05:21.984Z",
+          "details": "Manual review status set to VERIFIED: Profile photo verified against physical badge",
+          "actorUserId": "u-hr-real-99"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:53:25.996Z",
+          "details": "Manual review status set to VERIFIED: Profile photo verified against physical badge",
+          "actorUserId": "u-hr-real-99"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:25:44.230Z",
+          "details": "Manual review status set to VERIFIED: Profile photo verified against physical badge",
+          "actorUserId": "u-hr-real-99"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:25:14.058Z",
+          "details": "Manual review status set to VERIFIED: Profile photo verified against physical badge",
+          "actorUserId": "u-hr-real-99"
+        },
+        {
+          "action": "PHOTO_UPLOAD",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-10T10:45:00Z",
+          "details": "Worker photograph approved.",
+          "actorUserId": "u-owner-1"
+        }
+      ],
+      "manualReviewNotes": "Profile photo verified against physical badge",
+      "reviewedByUserId": "u-hr-real-99",
+      "reviewedAt": "2026-10-14T03:04:09.008Z"
+    },
+    {
+      "id": "kyc-w1-med",
+      "workerId": "w-1",
+      "documentType": "MEDICAL",
+      "status": "VERIFIED",
+      "expiryDate": "2027-01-01",
+      "verifiedAt": "2025-01-10T11:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MEDICAL_APPROVAL",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-10T11:00:00Z",
+          "details": "Occupational health clearance approved.",
+          "actorUserId": "u-owner-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w1-pol",
+      "workerId": "w-1",
+      "documentType": "POLICE_VERIFICATION",
+      "status": "VERIFIED",
+      "expiryDate": "2026-12-31",
+      "verifiedAt": "2025-01-10T11:05:00Z",
+      "auditTrail": [
+        {
+          "action": "POLICE_VERIFICATION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-10T11:05:00Z",
+          "details": "Police verification ref PUN-POL-2025-1102 verified.",
+          "actorUserId": "u-owner-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w1-uan",
+      "workerId": "w-1",
+      "documentType": "UAN_PF",
+      "status": "VERIFIED",
+      "provider": "EPFO_UAN_GATEWAY",
+      "verificationMethod": "EPFO_UAN_LOOKUP",
+      "maskedIdentifier": "101234567890",
+      "verifiedFields": {
+        "uan": "101234567890",
+        "memberName": "Santosh Shinde",
+        "aadhaarSeeded": true
+      },
+      "verifiedAt": "2025-01-10T11:10:00Z",
+      "auditTrail": [
+        {
+          "action": "EPFO_VERIFY",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-10T11:10:00Z",
+          "details": "UAN seeded and verified with EPFO portal.",
+          "actorUserId": "u-owner-1"
+        }
+      ]
+    }
+  ],
+  "w-new-test": [
+    {
+      "id": "kyc-w-new-test-pan",
+      "workerId": "w-new-test",
+      "documentType": "PAN",
+      "status": "VERIFIED",
+      "auditTrail": [
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T03:08:01.386Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T03:04:08.811Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T14:05:21.747Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:55:10.137Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:53:25.848Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:25:43.983Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:25:13.819Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:24:04.746Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "VERIFICATION_AUTHORIZED_WEBSERVICE",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:17:33.545Z",
+          "details": "PAN successfully verified via authorized Income Tax database.",
+          "actorUserId": "u-hr-1"
+        }
+      ],
+      "provider": "NSDL_AUTHORIZED_WEBSERVICE",
+      "verificationMethod": "AUTHORIZED_WEBSERVICE",
+      "lastAttemptAt": "2026-10-14T03:08:01.386Z",
+      "externalRefId": "TXN-PAN-1791947281385",
+      "mismatchDetails": [],
+      "verifiedAt": "2026-10-14T03:08:01.386Z",
+      "maskedIdentifier": "ABCPS1234K",
+      "verifiedFields": {
+        "panNumber": "ABCPS1234K",
+        "registeredName": "Santosh Shinde",
+        "status": "OPERATIVE_ACTIVE",
+        "category": "Individual (P)",
+        "aadhaarSeeded": true
+      }
+    },
+    {
+      "id": "kyc-w-new-test-medical",
+      "workerId": "w-new-test",
+      "documentType": "MEDICAL",
+      "status": "VERIFIED",
+      "maskedIdentifier": "MED-FIT-2025-08",
+      "auditTrail": [
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T03:08:01.396Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T03:04:08.819Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T14:05:21.754Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:55:10.141Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:53:25.851Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:25:43.989Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:25:13.825Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:24:04.752Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:17:33.552Z",
+          "details": "Manual review status set to VERIFIED: Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+          "actorUserId": "u-owner-1"
+        }
+      ],
+      "manualReviewNotes": "Fitness certificate issued by Apex Occupational Health Center inspected and verified.",
+      "reviewedByUserId": "u-owner-1",
+      "reviewedAt": "2026-10-14T03:08:01.396Z",
+      "verifiedAt": "2026-10-14T03:08:01.396Z"
+    }
+  ],
+  "w-persisted-test": [
+    {
+      "id": "kyc-w-persisted-test-bank_account",
+      "workerId": "w-persisted-test",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "maskedIdentifier": "XXXXXX4511",
+      "auditTrail": [
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T03:08:01.406Z",
+          "details": "Manual review status set to VERIFIED: Account holder verified offline",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T03:04:08.826Z",
+          "details": "Manual review status set to VERIFIED: Account holder verified offline",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T14:05:21.761Z",
+          "details": "Manual review status set to VERIFIED: Account holder verified offline",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:53:25.856Z",
+          "details": "Manual review status set to VERIFIED: Account holder verified offline",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:25:43.995Z",
+          "details": "Manual review status set to VERIFIED: Account holder verified offline",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:25:13.838Z",
+          "details": "Manual review status set to VERIFIED: Account holder verified offline",
+          "actorUserId": "u-hr-1"
+        },
+        {
+          "action": "MANUAL_REVIEW_DECISION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T08:24:04.758Z",
+          "details": "Manual review status set to VERIFIED: Account holder verified offline",
+          "actorUserId": "u-hr-1"
+        }
+      ],
+      "manualReviewNotes": "Account holder verified offline",
+      "reviewedByUserId": "u-hr-1",
+      "reviewedAt": "2026-10-14T03:08:01.405Z",
+      "verifiedAt": "2026-10-14T03:08:01.406Z"
+    }
+  ],
+  "w-2": [
+    {
+      "id": "kyc-w-2-pan",
+      "workerId": "w-2",
+      "documentType": "PAN",
+      "status": "VERIFIED",
+      "auditTrail": [
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-14T02:46:32.208Z",
+          "details": "Manual inspection recorded via Income Tax Department (Verify Your PAN): Status=VERIFIED, Reason=PAN active and operative, exact name match, Notes=Checked on Income Tax e-Filing portal. Operative category P., Ref=None",
+          "actorUserId": "u-hr-portal-1"
+        },
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:55:10.351Z",
+          "details": "Manual inspection recorded via Income Tax Department (Verify Your PAN): Status=VERIFIED, Reason=PAN active and operative, exact name match, Notes=Checked on Income Tax e-Filing portal. Operative category P., Ref=None",
+          "actorUserId": "u-hr-portal-1"
+        },
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-13T13:54:30.159Z",
+          "details": "Manual inspection recorded via Income Tax Department (Verify Your PAN): Status=VERIFIED, Reason=PAN active and operative, exact name match, Notes=Checked on Income Tax e-Filing portal. Operative category P., Ref=None",
+          "actorUserId": "u-hr-portal-1"
+        }
+      ],
+      "verifiedAt": "2026-10-14T02:46:32.207Z",
+      "provider": "Income Tax Department (Verify Your PAN)",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "manualReviewNotes": "Checked on Income Tax e-Filing portal. Operative category P.",
+      "reviewedByUserId": "u-hr-portal-1",
+      "reviewedAt": "2026-10-14T02:46:32.208Z",
+      "lastAttemptAt": "2026-10-14T02:46:32.208Z",
+      "maskedIdentifier": "XXXXX9876P"
+    },
+    {
+      "id": "kyc-w-2-driving_licence",
+      "workerId": "w-2",
+      "documentType": "DRIVING_LICENCE",
+      "status": "FAILED",
+      "auditTrail": [
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "FAILED",
+          "timestamp": "2026-10-14T02:46:32.242Z",
+          "details": "Manual inspection recorded via MoRTH Parivahan Sarathi: Status=FAILED, Reason=Driving licence has expired, Notes=Expired on 2024-01-15 as per Sarathi Parivahan record., Ref=None",
+          "actorUserId": "u-hr-portal-1"
+        },
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "FAILED",
+          "timestamp": "2026-10-13T13:55:10.369Z",
+          "details": "Manual inspection recorded via MoRTH Parivahan Sarathi: Status=FAILED, Reason=Driving licence has expired, Notes=Expired on 2024-01-15 as per Sarathi Parivahan record., Ref=None",
+          "actorUserId": "u-hr-portal-1"
+        },
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "FAILED",
+          "timestamp": "2026-10-13T13:54:30.175Z",
+          "details": "Manual inspection recorded via MoRTH Parivahan Sarathi: Status=FAILED, Reason=Driving licence has expired, Notes=Expired on 2024-01-15 as per Sarathi Parivahan record., Ref=None",
+          "actorUserId": "u-hr-portal-1"
+        }
+      ],
+      "provider": "MoRTH Parivahan Sarathi",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "manualReviewNotes": "Expired on 2024-01-15 as per Sarathi Parivahan record.",
+      "reviewedByUserId": "u-hr-portal-1",
+      "reviewedAt": "2026-10-14T02:46:32.241Z",
+      "lastAttemptAt": "2026-10-14T02:46:32.242Z",
+      "maskedIdentifier": "MH12 20120098765"
+    },
+    {
+      "id": "kyc-w-2-bank_account",
+      "workerId": "w-2",
+      "documentType": "BANK_ACCOUNT",
+      "status": "IN_PROGRESS",
+      "auditTrail": [
+        {
+          "action": "MANUAL_DRAFT_SAVED",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-10-14T02:46:32.264Z",
+          "details": "Draft saved for BANK_ACCOUNT: Initiated penny drop check",
+          "actorUserId": "u-hr-portal-1"
+        },
+        {
+          "action": "MANUAL_DRAFT_SAVED",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-10-13T13:55:10.388Z",
+          "details": "Draft saved for BANK_ACCOUNT: Initiated penny drop check",
+          "actorUserId": "u-hr-portal-1"
+        },
+        {
+          "action": "MANUAL_DRAFT_SAVED",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-10-13T13:54:30.188Z",
+          "details": "Draft saved for BANK_ACCOUNT: Initiated penny drop check",
+          "actorUserId": "u-hr-portal-1"
+        }
+      ],
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "manualReviewNotes": "Initiated penny drop check",
+      "reviewedByUserId": "u-hr-portal-1",
+      "reviewedAt": "2026-10-14T02:46:32.264Z",
+      "lastAttemptAt": "2026-10-14T02:46:32.264Z"
+    },
+    {
+      "id": "kyc-w-2-aadhaar",
+      "workerId": "w-2",
+      "documentType": "AADHAAR",
+      "status": "FAILED",
+      "auditTrail": [
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "FAILED",
+          "timestamp": "2026-10-14T02:46:29.745Z",
+          "details": "Manual inspection recorded via Official Portal: Status=FAILED, Reason=Age band mismatch, Notes=None, Ref=None",
+          "actorUserId": "u-audit-hr-1"
+        },
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "FAILED",
+          "timestamp": "2026-10-14T02:44:27.755Z",
+          "details": "Manual inspection recorded via Official Portal: Status=FAILED, Reason=Age band mismatch, Notes=None, Ref=None",
+          "actorUserId": "u-audit-hr-1"
+        }
+      ],
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "manualReviewNotes": "Outcome: FAILED - Reason: Age band mismatch",
+      "reviewedByUserId": "u-audit-hr-1",
+      "reviewedAt": "2026-10-14T02:46:29.745Z",
+      "lastAttemptAt": "2026-10-14T02:46:29.745Z"
+    }
+  ],
+  "test-worker-backup": [
+    {
+      "id": "test-w-bk",
+      "workerId": "test-worker-backup",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "auditTrail": []
+    }
+  ]
+}

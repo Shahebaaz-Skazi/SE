@@ -1,0 +1,17 @@
+{
+  "short_name": "Sonali ERP",
+  "name": "Sonali Enterprises Industrial ERP",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#012737",
+  "theme_color": "#012737",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "scope": "/"
+}

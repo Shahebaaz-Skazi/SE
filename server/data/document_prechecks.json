@@ -1,0 +1,2180 @@
+[
+  {
+    "id": "prechk-med-se1",
+    "workerId": "SE-001",
+    "documentType": "MEDICAL",
+    "fileName": "Form33_RajeshSharma_ABMH.pdf",
+    "fileSizeBytes": 245100,
+    "mimeType": "application/pdf",
+    "storagePath": "/uploads/documents/Form33_RajeshSharma_ABMH.pdf",
+    "fileHashSha256": "a1b2c3d4e5f67890123456789abcdef0123456789abcdef0123456789abcdef0",
+    "processingStatus": "COMPLETED",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-13T23:20:24.549Z",
+    "ocrExtractedTextPreview": "FORM 33 - CERTIFICATE OF FITNESS. ADITYA BIRLA MEMORIAL HOSPITAL, CHINCHWAD, PUNE. Name: Rajesh Kumar Sharma. Exam Date: 15/01/2026. Reg No: MMC/REG/ABMH-9941. Fit for Workshop Floor Duty.",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "workerName": {
+          "value": "Rajesh Kumar Sharma",
+          "confidence": 0.96,
+          "evidenceSnippet": "Name: Rajesh Kumar Sharma"
+        },
+        "issuingHospitalName": {
+          "value": "Aditya Birla Memorial Hospital",
+          "confidence": 0.98,
+          "evidenceSnippet": "Aditya Birla Memorial Hospital, Chinchwad"
+        },
+        "hospitalLocation": {
+          "value": "Chinchwad, Pune",
+          "confidence": 0.94
+        },
+        "doctorName": {
+          "value": "Dr. Vivek Kulkarni (Certifying Surgeon)",
+          "confidence": 0.92
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC/REG/ABMH-9941",
+          "confidence": 0.96
+        },
+        "examinationDate": {
+          "value": "2026-01-15",
+          "confidence": 0.95
+        },
+        "issueDate": {
+          "value": "2026-01-15",
+          "confidence": 0.95
+        },
+        "expiryDate": {
+          "value": "2027-01-14",
+          "confidence": 0.92
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.97
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": true,
+          "confidence": 0.9
+        },
+        "hasDoctorSignature": {
+          "value": true,
+          "confidence": 0.9
+        },
+        "visionTestPassed": {
+          "value": true,
+          "confidence": 0.95
+        },
+        "audiometryTestPassed": {
+          "value": true,
+          "confidence": 0.92
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 1,
+    "nameMatchConfidence": 1,
+    "matchedFields": [
+      "workerName",
+      "issuingHospitalName",
+      "doctorRegistrationNo",
+      "examinationDate"
+    ],
+    "mismatchedFields": [],
+    "missingRequiredFields": [],
+    "findings": [
+      {
+        "id": "fnd-1",
+        "code": "APPROVED_HOSPITAL_VERIFIED",
+        "severity": "INFO",
+        "title": "Accredited Industrial Medical Center",
+        "description": "Hospital \"Aditya Birla Memorial Hospital\" is verified in the Company-Approved Hospital Registry."
+      }
+    ],
+    "isHospitalApproved": true,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [],
+    "createdAt": "2026-10-14T03:20:24.551Z",
+    "updatedAt": "2026-10-14T03:20:24.551Z"
+  },
+  {
+    "id": "prechk-pol-se2",
+    "workerId": "SE-002",
+    "documentType": "POLICE_VERIFICATION",
+    "fileName": "PCC_SureshJadhav_MahaPolice.pdf",
+    "fileSizeBytes": 184200,
+    "mimeType": "application/pdf",
+    "storagePath": "/uploads/documents/PCC_SureshJadhav_MahaPolice.pdf",
+    "fileHashSha256": "b2c3d4e5f6a17890123456789abcdef0123456789abcdef0123456789abcdef1",
+    "processingStatus": "COMPLETED",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T01:20:24.551Z",
+    "ocrExtractedTextPreview": "MAHARASHTRA POLICE CITIZEN SERVICES. POLICE CHARACTER VERIFICATION REPORT. Certificate No: PCC/PUN/2026/9821. Name of Applicant: Suresh Pandurang Jadhav. Police Station: Bhosari MIDC. Date: 10/02/2026. Remark: NO ADVERSE RECORD FOUND.",
+    "extractedFields": {
+      "type": "POLICE_VERIFICATION",
+      "fields": {
+        "workerName": {
+          "value": "Suresh Pandurang Jadhav",
+          "confidence": 0.95,
+          "evidenceSnippet": "Name of Applicant: Suresh Pandurang Jadhav"
+        },
+        "certificateNumber": {
+          "value": "PCC/PUN/2026/9821",
+          "confidence": 0.98,
+          "evidenceSnippet": "Certificate No: PCC/PUN/2026/9821"
+        },
+        "applicationTokenNumber": {
+          "value": "PCS-TOK-8841",
+          "confidence": 0.92
+        },
+        "issuingAuthority": {
+          "value": "Pimpri Chinchwad Police Commissionerate",
+          "confidence": 0.91
+        },
+        "policeStation": {
+          "value": "Bhosari MIDC",
+          "confidence": 0.92
+        },
+        "issueDate": {
+          "value": "2026-02-10",
+          "confidence": 0.96
+        },
+        "isClearanceReport": {
+          "value": true,
+          "confidence": 0.98,
+          "evidenceSnippet": "NO ADVERSE RECORD FOUND"
+        },
+        "characterRemark": {
+          "value": "NO ADVERSE RECORD FOUND",
+          "confidence": 0.98
+        }
+      }
+    },
+    "overallConfidenceScore": 0.95,
+    "profileMatchScore": 1,
+    "nameMatchConfidence": 1,
+    "matchedFields": [
+      "workerName",
+      "certificateNumber",
+      "issueDate"
+    ],
+    "mismatchedFields": [],
+    "missingRequiredFields": [],
+    "findings": [],
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [],
+    "createdAt": "2026-10-14T03:20:24.551Z",
+    "updatedAt": "2026-10-14T03:20:24.555Z"
+  },
+  {
+    "id": "prechk-1791948685468-eiuwk",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791948685468-eiuwk_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T03:31:25.476Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791948685476",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791948685476",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791948685476",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": true,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T03:31:25.476Z",
+    "updatedAt": "2026-10-14T03:31:25.476Z"
+  },
+  {
+    "id": "prechk-1791948852244-popxt",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791948852244-popxt_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T03:34:12.251Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791948852251",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791948852251",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791948852251",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T03:34:12.251Z",
+    "updatedAt": "2026-10-14T03:34:12.372Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T03:34:12.372Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1791948917581-1pzl7",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791948917581-1pzl7_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T03:35:17.586Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791948917586",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791948917586",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791948917586",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T03:35:17.586Z",
+    "updatedAt": "2026-10-14T03:35:17.680Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T03:35:17.680Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1791948945499-h3rd3",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791948945499-h3rd3_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T03:35:45.513Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791948945513",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791948945513",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791948945513",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T03:35:45.513Z",
+    "updatedAt": "2026-10-14T03:35:45.646Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T03:35:45.646Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1791949509617-pxppt",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791949509617-pxppt_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T03:45:09.622Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791949509621",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791949509621",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791949509622",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T03:45:09.622Z",
+    "updatedAt": "2026-10-14T03:45:09.729Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T03:45:09.729Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1791950843517-8rsq8",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791950843517-8rsq8_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T04:07:23.532Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791950843532",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791950843532",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791950843532",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T04:07:23.532Z",
+    "updatedAt": "2026-10-14T04:07:23.733Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T04:07:23.733Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1791952011190-uqs6p",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791952011190-uqs6p_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T04:26:51.196Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791952011196",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791952011196",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791952011196",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T04:26:51.196Z",
+    "updatedAt": "2026-10-14T04:26:51.307Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T04:26:51.307Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1791952405407-i181p",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791952405407-i181p_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T04:33:25.420Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791952405420",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791952405420",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791952405420",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T04:33:25.420Z",
+    "updatedAt": "2026-10-14T04:33:25.543Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T04:33:25.543Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1791952561158-a9pvw",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791952561158-a9pvw_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T04:36:01.172Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791952561172",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791952561172",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791952561172",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T04:36:01.172Z",
+    "updatedAt": "2026-10-14T04:36:01.411Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T04:36:01.411Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1791952833994-r0xse",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1791952833994-r0xse_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-14T04:40:34.000Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1791952834000",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1791952834000",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1791952834000",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-14T04:40:34.000Z",
+    "updatedAt": "2026-10-14T04:40:34.131Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-14T04:40:34.130Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792027377728-hoxqi",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792027377728-hoxqi_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T01:22:57.735Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792027377735",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792027377735",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792027377735",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T01:22:57.735Z",
+    "updatedAt": "2026-10-15T01:22:57.937Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T01:22:57.937Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792027477095-tgq5r",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792027477095-tgq5r_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T01:24:37.102Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792027477102",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792027477102",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792027477102",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T01:24:37.103Z",
+    "updatedAt": "2026-10-15T01:24:37.247Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T01:24:37.247Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792027556154-99mm7",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792027556154-99mm7_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T01:25:56.160Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792027556160",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792027556160",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792027556160",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T01:25:56.161Z",
+    "updatedAt": "2026-10-15T01:25:56.295Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T01:25:56.295Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792035195032-jbwic",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792035195032-jbwic_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T03:33:15.037Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792035195037",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792035195037",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792035195037",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T03:33:15.037Z",
+    "updatedAt": "2026-10-15T03:33:15.134Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T03:33:15.133Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792065299866-n0mka",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792065299866-n0mka_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T11:54:59.874Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792065299874",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792065299874",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792065299874",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T11:54:59.875Z",
+    "updatedAt": "2026-10-15T11:55:00.079Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T11:55:00.078Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792066994676-4efw4",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792066994676-4efw4_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T12:23:14.694Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792066994694",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792066994694",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792066994694",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T12:23:14.695Z",
+    "updatedAt": "2026-10-15T12:23:14.883Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T12:23:14.883Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792068474754-7edgn",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792068474754-7edgn_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T12:47:54.780Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792068474780",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792068474780",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792068474780",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T12:47:54.780Z",
+    "updatedAt": "2026-10-15T12:47:55.001Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T12:47:55.001Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792068831968-4hpf4",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792068831968-4hpf4_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T12:53:51.974Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792068831974",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792068831974",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792068831974",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T12:53:51.974Z",
+    "updatedAt": "2026-10-15T12:53:52.092Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T12:53:52.092Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792069249356-6p2xe",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792069249356-6p2xe_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T13:00:49.369Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792069249369",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792069249369",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792069249369",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T13:00:49.369Z",
+    "updatedAt": "2026-10-15T13:00:49.517Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T13:00:49.517Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792083401850-45yin",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792083401850-45yin_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T16:56:41.855Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792083401855",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792083401855",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792083401855",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T16:56:41.855Z",
+    "updatedAt": "2026-10-15T16:56:41.970Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T16:56:41.970Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  },
+  {
+    "id": "prechk-1792087424440-fdpgu",
+    "workerId": "w-2",
+    "documentType": "MEDICAL",
+    "fileName": "sample_form33.pdf",
+    "fileSizeBytes": 1024,
+    "mimeType": "application/pdf",
+    "storagePath": "F:\\Sonali_enterprises\\server\\uploads\\documents\\prechk-1792087424440-fdpgu_sample_form33.pdf",
+    "fileHashSha256": "be85f0a3c77d52953bbbbaa8c48e64862d2a1f6c7d6eb4af62572eba824d1ed4",
+    "processingStatus": "NEEDS_ATTENTION",
+    "processingProvider": "Sonali Industrial Rule Parser & OCR Field Extractor",
+    "processedAt": "2026-10-15T18:03:44.448Z",
+    "ocrExtractedTextPreview": "FORM 33 CERTIFICATE OF FITNESS ADITYA BIRLA MEMORIAL HOSPITAL Name: Prakash Gaikwad MMC-65432 Date: 2026-01-10 Fit for duty",
+    "extractedFields": {
+      "type": "MEDICAL",
+      "fields": {
+        "issuingHospitalName": {
+          "value": "ADITYA BIRLA MEMORIAL HOSPITAL Name",
+          "confidence": 0.94,
+          "evidenceSnippet": "ADITYA BIRLA MEMORIAL HOSPITAL Name"
+        },
+        "doctorRegistrationNo": {
+          "value": "MMC-65432",
+          "confidence": 0.93,
+          "evidenceSnippet": "MMC-65432"
+        },
+        "issueDate": {
+          "value": "2026-01-10",
+          "confidence": 0.92,
+          "evidenceSnippet": "Date: 2026-01-10"
+        },
+        "certificateType": {
+          "value": "Form 33 - Certificate of Fitness (Factories Act, 1948)",
+          "confidence": 0.96,
+          "evidenceSnippet": "Form 33 - Certificate of Fitness for Employment in Hazardous Operations"
+        },
+        "hasAuthorizedSealOrStamp": {
+          "value": false,
+          "confidence": 0.85
+        },
+        "hasDoctorSignature": {
+          "value": false,
+          "confidence": 0.85
+        }
+      }
+    },
+    "overallConfidenceScore": 0.94,
+    "profileMatchScore": 0,
+    "nameMatchConfidence": 0,
+    "matchedFields": [],
+    "mismatchedFields": [],
+    "missingRequiredFields": [
+      "workerName"
+    ],
+    "findings": [
+      {
+        "id": "fnd-hosp-unapproved-1792087424448",
+        "code": "UNAPPROVED_HOSPITAL_FACILITY",
+        "severity": "WARNING",
+        "title": "Hospital Not In Approved Registry",
+        "description": "\"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not listed in the Company-Approved Hospital Registry. Factories Act Form 33 must be issued by an authorized center.",
+        "field": "issuingHospitalName"
+      },
+      {
+        "id": "fnd-no-sig-1792087424448",
+        "code": "DOCTOR_SIGNATURE_MISSING",
+        "severity": "WARNING",
+        "title": "Doctor Signature Missing",
+        "description": "No certifying surgeon signature detected on document.",
+        "field": "hasDoctorSignature"
+      },
+      {
+        "id": "fnd-missing-1792087424448",
+        "code": "MISSING_REQUIRED_FIELDS",
+        "severity": "WARNING",
+        "title": "Missing Required Fields",
+        "description": "The following required fields could not be clearly read from the document: workerName."
+      }
+    ],
+    "isHospitalApproved": false,
+    "isDuplicateUpload": false,
+    "needsHumanEscalation": false,
+    "escalationReasons": [
+      "Issuing hospital \"ADITYA BIRLA MEMORIAL HOSPITAL Name\" is not in approved registry",
+      "Missing readable fields: workerName"
+    ],
+    "createdAt": "2026-10-15T18:03:44.448Z",
+    "updatedAt": "2026-10-15T18:03:44.613Z",
+    "humanReviewDecision": {
+      "decision": "ACCEPTED",
+      "reviewerUserId": "usr-2",
+      "reviewerName": "Rahul HR",
+      "reviewedAt": "2026-10-15T18:03:44.613Z",
+      "notes": "Pre-check data accepted for manual verification workspace."
+    }
+  }
+]

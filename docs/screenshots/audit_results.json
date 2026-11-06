@@ -1,0 +1,127 @@
+{
+  "timestamp": "2026-10-15T03:32:30.584Z",
+  "passCount": 20,
+  "failCount": 0,
+  "results": [
+    {
+      "id": "UI-AUTH-01",
+      "name": "Authentication as Director/Owner",
+      "status": "PASS",
+      "details": "Signed in and landed on Dashboard"
+    },
+    {
+      "id": "UI-DASH-01",
+      "name": "Dashboard KPI & Analytics Rendering",
+      "status": "PASS",
+      "details": "Captured 01_dashboard.png"
+    },
+    {
+      "id": "UI-WF-01",
+      "name": "Workforce Hub Navigation & Tab Switch",
+      "status": "PASS",
+      "details": "Successfully opened Worker List"
+    },
+    {
+      "id": "UI-WF-03",
+      "name": "Add Worker Modal & Persistence",
+      "status": "PASS",
+      "details": "Created Ramesh Test Patil 1263"
+    },
+    {
+      "id": "UI-KYC-01",
+      "name": "Quick Manual Verification Workspace",
+      "status": "PASS",
+      "details": "Official Registry button: true, outcome recorded"
+    },
+    {
+      "id": "UI-ONB-01",
+      "name": "Onboarding Candidate List View",
+      "status": "PASS",
+      "details": "Loaded candidates"
+    },
+    {
+      "id": "UI-ONB-02",
+      "name": "Onboarding Multi-Step Stepper Flow",
+      "status": "PASS",
+      "details": "Navigated candidate stepper"
+    },
+    {
+      "id": "UI-OFF-01",
+      "name": "Offboarding Registry Load",
+      "status": "PASS",
+      "details": "Loaded exit records"
+    },
+    {
+      "id": "UI-OFF-02",
+      "name": "Offboarding Clearance & Cancel Exit Safeguard",
+      "status": "PASS",
+      "details": "Worker exit safely cancelled and worker restored to active roster"
+    },
+    {
+      "id": "UI-INV-01",
+      "name": "Invoices Hub Load",
+      "status": "PASS",
+      "details": "Loaded invoice register"
+    },
+    {
+      "id": "UI-INV-02",
+      "name": "Generate Invoice Modal & Creation",
+      "status": "PASS",
+      "details": "Created invoice with 18% GST calculation"
+    },
+    {
+      "id": "UI-INV-03",
+      "name": "Invoice Detail View & Print Export Action",
+      "status": "PASS",
+      "details": "Tax breakdown displayed, Print/PDF export button verified"
+    },
+    {
+      "id": "UI-PAY-01",
+      "name": "Payroll Hub & Wage Register Load",
+      "status": "PASS",
+      "details": "Loaded salary records"
+    },
+    {
+      "id": "UI-PAY-02",
+      "name": "Bank File Export & \"Prepared for Payment\" Transition",
+      "status": "PASS",
+      "details": "Bank CSV exported; records transitioned to Prepared for Payment status"
+    },
+    {
+      "id": "UI-PAY-03",
+      "name": "Bulk Salary Disbursement with Bank UTR Proof",
+      "status": "PASS",
+      "details": "Prompted for UTR and batch processed (13 Paid records)"
+    },
+    {
+      "id": "UI-BIL-01",
+      "name": "Billing Model Configuration & Rate Card Application",
+      "status": "PASS",
+      "details": "Cost-Plus formula computed and saved to rate card"
+    },
+    {
+      "id": "UI-REP-01",
+      "name": "Reports Catalog Load",
+      "status": "PASS",
+      "details": "Loaded statutory reports"
+    },
+    {
+      "id": "UI-REP-02",
+      "name": "Statutory Report Generation & RFC 4180 CSV Export",
+      "status": "PASS",
+      "details": "Report preview table generated with CSV export"
+    },
+    {
+      "id": "UI-RBAC-01",
+      "name": "Supervisor RBAC Navigation Restriction",
+      "status": "PASS",
+      "details": "Finance & Payroll modules hidden from Supervisor navigation"
+    },
+    {
+      "id": "UI-RBAC-02",
+      "name": "Accountant RBAC Navigation Restriction",
+      "status": "PASS",
+      "details": "Finance & Payroll visible, Workers & Team module hidden from Accountant navigation"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from './Icons.jsx';
 
 export function Badge({ status }) {
   const map = {
-    // Worker
+    // Worker & Master
     Active: 'badge-green',
     Inactive: 'badge-gray',
     // Quotation
@@ -25,15 +26,15 @@ export function Badge({ status }) {
   };
 
   const dots = {
-    'badge-green': 'bg-emerald-600',
-    'badge-yellow': 'bg-amber-600',
-    'badge-red': 'bg-rose-600',
-    'badge-blue': 'bg-sky-600',
-    'badge-gray': 'bg-slate-500',
+    'badge-green': 'bg-emerald-500',
+    'badge-yellow': 'bg-amber-500',
+    'badge-red': 'bg-rose-500',
+    'badge-blue': 'bg-sky-500',
+    'badge-gray': 'bg-slate-400',
   };
 
   const cls = map[status] || 'badge-gray';
-  const dotCls = dots[cls] || 'bg-slate-500';
+  const dotCls = dots[cls] || 'bg-slate-400';
 
   return (
     <span className={`badge ${cls} inline-flex items-center gap-1.5`}>
@@ -43,129 +44,184 @@ export function Badge({ status }) {
   );
 }
 
-export function Card({ children, className = '', style = {} }) {
-  return (
-    <div
-      className={`glass-card rounded-xl p-4.5 bg-white border border-slate-200 shadow-xs hover:border-slate-300 transition-all ${className}`}
-      style={style}
-    >
-      {children}
-    </div>
-  );
-}
+export { Card } from './Card.jsx';
+export { Button } from './Button.jsx';
+export { KpiCard } from './KpiCard.jsx';
+export { StatusPill } from './StatusPill.jsx';
+export { SegmentedControl } from './SegmentedControl.jsx';
+export { WorkspaceTabs } from './WorkspaceTabs.jsx';
+export { Tabs } from './Tabs.jsx';
+export { PageHeader } from './PageHeader.jsx';
+export { ListRow } from './ListRow.jsx';
+export { ThemeChanger, THEME_PRESETS } from './ThemeChanger.jsx';
 
-export function StatCard({ icon, label, value, sub, delay = 0 }) {
+export function StatCard({ icon, label, value, sub, delay = 0, variant = 'default' }) {
+  const isHero = variant === 'hero';
+
   return (
     <div
-      className="glass-card rounded-xl p-4 border border-slate-200 hover:border-slate-300 fade-in flex flex-col justify-between space-y-2 bg-white shadow-xs"
-      style={{ animationDelay: `${delay * 0.05}s` }}
+      className={`rounded-[20px] p-5 relative overflow-hidden flex flex-col justify-between transition-all duration-300 fade-in ${
+        isHero
+          ? 'text-white border border-white/40 shadow-[0_12px_36px_rgba(1,39,55,0.25)]'
+          : 'bg-white border border-slate-200/80 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:shadow-[0_8px_30px_rgba(15,23,42,0.07)] hover:-translate-y-0.5'
+      }`}
+      style={{
+        animationDelay: `${delay * 0.05}s`,
+        ...(isHero ? {
+          background: 'linear-gradient(135deg, var(--color-primary), var(--color-primary-hover))',
+        } : {})
+      }}
     >
       <div className="flex items-center justify-between">
-        <div className="p-2 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center">
+        <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-transform ${
+          isHero
+            ? 'bg-white/15 text-white backdrop-blur-md'
+            : 'bg-slate-50 border border-slate-200 text-slate-700 shadow-xs'
+        }`}>
           {icon}
         </div>
-        <span className="text-[11px] text-slate-500 font-medium tracking-tight">{sub}</span>
+        {sub && (
+          <span className={`text-[11px] font-semibold tracking-tight ${isHero ? 'text-white/80' : 'text-slate-500'}`}>
+            {sub}
+          </span>
+        )}
       </div>
-      <div>
-        <div className="text-xl md:text-2xl font-bold font-mono tracking-tight text-slate-900">
+
+      <div className="mt-3">
+        <div className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums leading-none ${
+          isHero ? 'text-white' : 'text-slate-900'
+        }`}>
           {value}
         </div>
-        <div className="text-[11px] text-slate-500 font-semibold tracking-wider uppercase mt-0.5">{label}</div>
+        <div className={`text-[11px] font-bold tracking-wider uppercase mt-1.5 ${
+          isHero ? 'text-white/70' : 'text-slate-400'
+        }`}>
+          {label}
+        </div>
       </div>
     </div>
   );
 }
 
-export function Button({ children, onClick, variant = 'gold', size = 'md', className = '', type = 'button', disabled = false }) {
-  const sizes = { sm: 'px-3 py-1.5 text-xs', md: 'px-4 py-2 text-xs', lg: 'px-5 py-2.5 text-sm' };
-  const variants = {
-    gold: 'btn-gold rounded-lg shadow-xs',
-    outline: 'btn-outline rounded-lg',
-    danger: 'rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 cursor-pointer transition-all',
-  };
-  return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={`${variants[variant]} ${sizes[size]} font-bold ${className} ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
-    >
-      {children}
-    </button>
-  );
-}
+export function Modal({ isOpen, open, onClose, title, children, width = 'max-w-lg', size, footer }) {
+  const isVisible = isOpen !== undefined ? isOpen : (open !== undefined ? open : true);
 
-export function Modal({ isOpen, onClose, title, children, width = 'max-w-lg' }) {
-  if (!isOpen) return null;
-  return (
-    <div className="modal-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
+  React.useEffect(() => {
+    if (!isVisible) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && onClose) onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isVisible, onClose]);
+
+  if (!isVisible) return null;
+
+  const modalWidth = size || width;
+
+  return createPortal(
+    <div className="modal-overlay" role="dialog" aria-modal="true" aria-label={title} onClick={e => e.target === e.currentTarget && onClose && onClose()}>
       <div
-        className={`glass-card rounded-2xl w-full ${width} max-h-[88vh] overflow-y-auto shadow-2xl bg-white border border-slate-200`}
+        className={`relative bg-white rounded-[20px] border border-slate-200/80 shadow-[0_20px_50px_rgba(15,23,42,0.12)] w-full ${modalWidth} max-h-[88vh] overflow-hidden flex flex-col`}
       >
-        <div className="flex items-center justify-between p-5 border-b border-slate-200 sticky top-0 bg-white/95 backdrop-blur-md z-10">
-          <h2 className="text-base font-bold text-slate-900 tracking-tight">
+        <div className="flex items-center justify-between p-5 sm:p-6 border-b border-slate-100 bg-slate-50/60">
+          <h2 className="text-[17px] font-bold text-slate-900 tracking-tight">
             {title}
           </h2>
           <button
+            type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-900 transition-colors w-7 h-7 flex items-center justify-center rounded-lg hover:bg-slate-100 cursor-pointer"
+            aria-label={`Close ${title || 'dialog'}`}
+            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-white hover:text-slate-700 transition-colors cursor-pointer"
           >
             <Icon name="close" className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-5">{children}</div>
+
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
+          {children}
+        </div>
+
+        {footer && (
+          <div className="p-5 sm:p-6 border-t border-slate-100 bg-slate-50/60 flex justify-end gap-3">
+            {footer}
+          </div>
+        )}
       </div>
     </div>
+    , document.body
   );
 }
 
-export function Input({ label, error, ...props }) {
+export function Input({ label, error, helper, ...props }) {
+  const generatedId = React.useId();
+  const inputId = props.id || generatedId;
+  const descriptionId = helper || error ? `${inputId}-description` : undefined;
+
   return (
-    <div className="flex flex-col gap-1">
-      {label && <label className="text-xs text-slate-600 font-semibold tracking-wide">{label}</label>}
+    <div className="flex flex-col gap-1.5 w-full">
+      {label && <label htmlFor={inputId} className="text-[12px] font-bold text-slate-700">{label}</label>}
       <input
-        className="form-input rounded-lg px-3.5 py-2.5 text-xs w-full bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 outline-none font-medium"
+        id={inputId}
+        aria-invalid={Boolean(error)}
+        aria-describedby={descriptionId}
+        className={`form-input px-3.5 py-2.5 text-xs w-full ${
+          error ? 'border-rose-400 focus:ring-rose-200' : ''
+        } ${props.className || ''}`}
         {...props}
       />
-      {error && <span className="text-[11px] font-semibold text-rose-600">⚠ {error}</span>}
+      {error && <span className="text-[11px] font-bold text-rose-600">⚠ {error}</span>}
+      {helper && !error && <span className="text-[11px] text-slate-500 font-medium">{helper}</span>}
     </div>
   );
 }
 
 export function Select({ label, error, children, ...props }) {
+  const generatedId = React.useId();
+  const selectId = props.id || generatedId;
+  const descriptionId = error ? `${selectId}-description` : undefined;
+
   return (
-    <div className="flex flex-col gap-1">
-      {label && <label className="text-xs text-slate-600 font-semibold tracking-wide">{label}</label>}
+    <div className="flex flex-col gap-1.5 w-full">
+      {label && <label htmlFor={selectId} className="text-[12px] font-bold text-slate-700">{label}</label>}
       <select
-        className="form-input rounded-lg px-3.5 py-2.5 text-xs w-full bg-white border border-slate-300 text-slate-900 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 outline-none font-medium"
+        id={selectId}
+        aria-invalid={Boolean(error)}
+        aria-describedby={descriptionId}
+        className={`form-input px-3.5 py-2.5 text-xs w-full cursor-pointer ${
+          error ? 'border-rose-400 focus:ring-rose-200' : ''
+        } ${props.className || ''}`}
         {...props}
       >
         {children}
       </select>
-      {error && <span className="text-[11px] font-semibold text-rose-600">⚠ {error}</span>}
+      {error && <span className="text-[11px] font-bold text-rose-600">⚠ {error}</span>}
     </div>
   );
 }
 
 export function SectionHeader({ title, subtitle, action }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-5 gap-3 pb-3 border-b border-slate-200">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3 pb-4 border-b border-white/60">
       <div>
-        <h1 className="text-lg md:text-xl font-bold text-slate-900 tracking-tight">
+        <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
           {title}
         </h1>
-        {subtitle && <p className="text-xs text-slate-500 mt-0.5 font-medium">{subtitle}</p>}
+        {subtitle && <p className="text-xs text-slate-500 mt-1 font-medium">{subtitle}</p>}
       </div>
       {action && <div className="flex-shrink-0">{action}</div>}
     </div>
   );
 }
 
-export function ProgressBar({ value, max, color = '#0f172a' }) {
+export function ProgressBar({ value, max, color = 'var(--color-primary)' }) {
   const pct = Math.min(100, (value / max) * 100);
   return (
-    <div className="progress-bar bg-slate-100 h-1.5 rounded-full overflow-hidden">
-      <div className="progress-fill h-full rounded-full transition-all duration-500" style={{ width: `${pct}%`, background: color }} />
+    <div className="progress-bar bg-white/60 border border-white/80 h-2 rounded-full overflow-hidden shadow-inner">
+      <div
+        className="progress-fill h-full rounded-full transition-all duration-500"
+        style={{ width: `${pct}%`, background: color }}
+      />
     </div>
   );
 }
@@ -178,3 +234,10 @@ export function formatDate(d) {
   if (!d) return '—';
   return new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 }
+
+export { ContextActionHeader, default as ContextActionHeaderDefault } from './ContextActionHeader.jsx';
+export { ErrorBoundary } from './ErrorBoundary.jsx';
+export { DataTable, default as DataTableDefault } from './DataTable.jsx';
+export { FormField, default as FormFieldDefault } from './FormField.jsx';
+export { EmptyState, LoadingState, ErrorState } from './StateView.jsx';
+export { Tooltip, default as TooltipDefault } from './Tooltip.jsx';

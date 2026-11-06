@@ -1,0 +1,6618 @@
+{
+  "w-1": [
+    {
+      "id": "kyc-w-1-aadhaar",
+      "workerId": "w-1",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1001",
+      "verifiedFields": {
+        "name": "Rajesh Bhosale",
+        "maskedAadhaar": "XXXX-XXXX-1001",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-1-bank",
+      "workerId": "w-1",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2001",
+      "verifiedFields": {
+        "beneficiaryName": "Rajesh Bhosale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-1-photo",
+      "workerId": "w-1",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-2": [
+    {
+      "id": "kyc-w-2-aadhaar",
+      "workerId": "w-2",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1002",
+      "verifiedFields": {
+        "name": "Vinod Pawar",
+        "maskedAadhaar": "XXXX-XXXX-1002",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-2-bank",
+      "workerId": "w-2",
+      "documentType": "BANK_ACCOUNT",
+      "status": "IN_PROGRESS",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "XXXXXX2002",
+      "verifiedFields": {
+        "beneficiaryName": "Vinod Pawar",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_DRAFT_SAVED",
+          "status": "IN_PROGRESS",
+          "timestamp": "2026-10-15T12:47:54.862Z",
+          "details": "Draft saved for BANK_ACCOUNT: Initiated penny drop check",
+          "actorUserId": "u-hr-portal-1"
+        },
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ],
+      "manualReviewNotes": "Initiated penny drop check",
+      "reviewedByUserId": "u-hr-portal-1",
+      "reviewedAt": "2026-10-15T12:47:54.862Z",
+      "lastAttemptAt": "2026-10-15T12:47:54.862Z"
+    },
+    {
+      "id": "kyc-w-2-photo",
+      "workerId": "w-2",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-2-pan",
+      "workerId": "w-2",
+      "documentType": "PAN",
+      "status": "VERIFIED",
+      "auditTrail": [
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2026-10-15T12:47:54.722Z",
+          "details": "Manual inspection recorded via Income Tax Department (Verify Your PAN): Status=VERIFIED, Reason=PAN active and operative, exact name match, Notes=Checked on Income Tax e-Filing portal. Operative category P., Ref=None",
+          "actorUserId": "u-hr-portal-1"
+        }
+      ],
+      "verifiedAt": "2026-10-15T12:47:54.721Z",
+      "maskedIdentifier": "XXXXX9876P",
+      "provider": "Income Tax Department (Verify Your PAN)",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "manualReviewNotes": "Checked on Income Tax e-Filing portal. Operative category P.",
+      "reviewedByUserId": "u-hr-portal-1",
+      "reviewedAt": "2026-10-15T12:47:54.722Z",
+      "lastAttemptAt": "2026-10-15T12:47:54.722Z"
+    },
+    {
+      "id": "kyc-w-2-driving_licence",
+      "workerId": "w-2",
+      "documentType": "DRIVING_LICENCE",
+      "status": "FAILED",
+      "auditTrail": [
+        {
+          "action": "MANUAL_PORTAL_INSPECTION",
+          "status": "FAILED",
+          "timestamp": "2026-10-15T12:47:54.787Z",
+          "details": "Manual inspection recorded via MoRTH Parivahan Sarathi: Status=FAILED, Reason=Driving licence has expired, Notes=Expired on 2024-01-15 as per Sarathi Parivahan record., Ref=None",
+          "actorUserId": "u-hr-portal-1"
+        }
+      ],
+      "maskedIdentifier": "MH12 20120098765",
+      "provider": "MoRTH Parivahan Sarathi",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "manualReviewNotes": "Expired on 2024-01-15 as per Sarathi Parivahan record.",
+      "reviewedByUserId": "u-hr-portal-1",
+      "reviewedAt": "2026-10-15T12:47:54.787Z",
+      "lastAttemptAt": "2026-10-15T12:47:54.787Z"
+    }
+  ],
+  "w-3": [
+    {
+      "id": "kyc-w-3-aadhaar",
+      "workerId": "w-3",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1003",
+      "verifiedFields": {
+        "name": "Ganesh Sawant",
+        "maskedAadhaar": "XXXX-XXXX-1003",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-3-bank",
+      "workerId": "w-3",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2003",
+      "verifiedFields": {
+        "beneficiaryName": "Ganesh Sawant",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-3-photo",
+      "workerId": "w-3",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-4": [
+    {
+      "id": "kyc-w-4-aadhaar",
+      "workerId": "w-4",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1004",
+      "verifiedFields": {
+        "name": "Nitin Nikam",
+        "maskedAadhaar": "XXXX-XXXX-1004",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-4-bank",
+      "workerId": "w-4",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2004",
+      "verifiedFields": {
+        "beneficiaryName": "Nitin Nikam",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-4-photo",
+      "workerId": "w-4",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-5": [
+    {
+      "id": "kyc-w-5-aadhaar",
+      "workerId": "w-5",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1005",
+      "verifiedFields": {
+        "name": "Rohit Dhumal",
+        "maskedAadhaar": "XXXX-XXXX-1005",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-5-bank",
+      "workerId": "w-5",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2005",
+      "verifiedFields": {
+        "beneficiaryName": "Rohit Dhumal",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-5-photo",
+      "workerId": "w-5",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-6": [
+    {
+      "id": "kyc-w-6-aadhaar",
+      "workerId": "w-6",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1006",
+      "verifiedFields": {
+        "name": "Sachin Jadhav",
+        "maskedAadhaar": "XXXX-XXXX-1006",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-6-bank",
+      "workerId": "w-6",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2006",
+      "verifiedFields": {
+        "beneficiaryName": "Sachin Jadhav",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-6-photo",
+      "workerId": "w-6",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-7": [
+    {
+      "id": "kyc-w-7-aadhaar",
+      "workerId": "w-7",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1007",
+      "verifiedFields": {
+        "name": "Ashok Waghmare",
+        "maskedAadhaar": "XXXX-XXXX-1007",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-7-bank",
+      "workerId": "w-7",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2007",
+      "verifiedFields": {
+        "beneficiaryName": "Ashok Waghmare",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-7-photo",
+      "workerId": "w-7",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-8": [
+    {
+      "id": "kyc-w-8-aadhaar",
+      "workerId": "w-8",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1008",
+      "verifiedFields": {
+        "name": "Vikas Jagdale",
+        "maskedAadhaar": "XXXX-XXXX-1008",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-8-bank",
+      "workerId": "w-8",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2008",
+      "verifiedFields": {
+        "beneficiaryName": "Vikas Jagdale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-8-photo",
+      "workerId": "w-8",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-9": [
+    {
+      "id": "kyc-w-9-aadhaar",
+      "workerId": "w-9",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1009",
+      "verifiedFields": {
+        "name": "Sambhaji Kamble",
+        "maskedAadhaar": "XXXX-XXXX-1009",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-9-bank",
+      "workerId": "w-9",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2009",
+      "verifiedFields": {
+        "beneficiaryName": "Sambhaji Kamble",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-9-photo",
+      "workerId": "w-9",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-10": [
+    {
+      "id": "kyc-w-10-aadhaar",
+      "workerId": "w-10",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1010",
+      "verifiedFields": {
+        "name": "Balasaheb Gawade",
+        "maskedAadhaar": "XXXX-XXXX-1010",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-10-bank",
+      "workerId": "w-10",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2010",
+      "verifiedFields": {
+        "beneficiaryName": "Balasaheb Gawade",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-10-photo",
+      "workerId": "w-10",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-11": [
+    {
+      "id": "kyc-w-11-aadhaar",
+      "workerId": "w-11",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1011",
+      "verifiedFields": {
+        "name": "Maruti Kharat",
+        "maskedAadhaar": "XXXX-XXXX-1011",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-11-bank",
+      "workerId": "w-11",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2011",
+      "verifiedFields": {
+        "beneficiaryName": "Maruti Kharat",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-11-photo",
+      "workerId": "w-11",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-12": [
+    {
+      "id": "kyc-w-12-aadhaar",
+      "workerId": "w-12",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1012",
+      "verifiedFields": {
+        "name": "Baburao Kale",
+        "maskedAadhaar": "XXXX-XXXX-1012",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-12-bank",
+      "workerId": "w-12",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2012",
+      "verifiedFields": {
+        "beneficiaryName": "Baburao Kale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-12-photo",
+      "workerId": "w-12",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-13": [
+    {
+      "id": "kyc-w-13-aadhaar",
+      "workerId": "w-13",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1013",
+      "verifiedFields": {
+        "name": "Ramchandra Chavan",
+        "maskedAadhaar": "XXXX-XXXX-1013",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-13-bank",
+      "workerId": "w-13",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2013",
+      "verifiedFields": {
+        "beneficiaryName": "Ramchandra Chavan",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-13-photo",
+      "workerId": "w-13",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-14": [
+    {
+      "id": "kyc-w-14-aadhaar",
+      "workerId": "w-14",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1014",
+      "verifiedFields": {
+        "name": "Kiran Khandagale",
+        "maskedAadhaar": "XXXX-XXXX-1014",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-14-bank",
+      "workerId": "w-14",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2014",
+      "verifiedFields": {
+        "beneficiaryName": "Kiran Khandagale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-14-photo",
+      "workerId": "w-14",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-15": [
+    {
+      "id": "kyc-w-15-aadhaar",
+      "workerId": "w-15",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1015",
+      "verifiedFields": {
+        "name": "Datta Gore",
+        "maskedAadhaar": "XXXX-XXXX-1015",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-15-bank",
+      "workerId": "w-15",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2015",
+      "verifiedFields": {
+        "beneficiaryName": "Datta Gore",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-15-photo",
+      "workerId": "w-15",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-16": [
+    {
+      "id": "kyc-w-16-aadhaar",
+      "workerId": "w-16",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1016",
+      "verifiedFields": {
+        "name": "Bhagwan Shelar",
+        "maskedAadhaar": "XXXX-XXXX-1016",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-16-bank",
+      "workerId": "w-16",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2016",
+      "verifiedFields": {
+        "beneficiaryName": "Bhagwan Shelar",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-16-photo",
+      "workerId": "w-16",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-17": [
+    {
+      "id": "kyc-w-17-aadhaar",
+      "workerId": "w-17",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1017",
+      "verifiedFields": {
+        "name": "Prakash Doke",
+        "maskedAadhaar": "XXXX-XXXX-1017",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-17-bank",
+      "workerId": "w-17",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2017",
+      "verifiedFields": {
+        "beneficiaryName": "Prakash Doke",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-17-photo",
+      "workerId": "w-17",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-18": [
+    {
+      "id": "kyc-w-18-aadhaar",
+      "workerId": "w-18",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1018",
+      "verifiedFields": {
+        "name": "Suresh More",
+        "maskedAadhaar": "XXXX-XXXX-1018",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-18-bank",
+      "workerId": "w-18",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2018",
+      "verifiedFields": {
+        "beneficiaryName": "Suresh More",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-18-photo",
+      "workerId": "w-18",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-19": [
+    {
+      "id": "kyc-w-19-aadhaar",
+      "workerId": "w-19",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1019",
+      "verifiedFields": {
+        "name": "Dinesh Kadam",
+        "maskedAadhaar": "XXXX-XXXX-1019",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-19-bank",
+      "workerId": "w-19",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2019",
+      "verifiedFields": {
+        "beneficiaryName": "Dinesh Kadam",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-19-photo",
+      "workerId": "w-19",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-20": [
+    {
+      "id": "kyc-w-20-aadhaar",
+      "workerId": "w-20",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1020",
+      "verifiedFields": {
+        "name": "Sandip Mohite",
+        "maskedAadhaar": "XXXX-XXXX-1020",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-20-bank",
+      "workerId": "w-20",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2020",
+      "verifiedFields": {
+        "beneficiaryName": "Sandip Mohite",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-20-photo",
+      "workerId": "w-20",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-21": [
+    {
+      "id": "kyc-w-21-aadhaar",
+      "workerId": "w-21",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1021",
+      "verifiedFields": {
+        "name": "Ajay Mane",
+        "maskedAadhaar": "XXXX-XXXX-1021",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-21-bank",
+      "workerId": "w-21",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2021",
+      "verifiedFields": {
+        "beneficiaryName": "Ajay Mane",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-21-photo",
+      "workerId": "w-21",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-22": [
+    {
+      "id": "kyc-w-22-aadhaar",
+      "workerId": "w-22",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1022",
+      "verifiedFields": {
+        "name": "Deepak Bichukale",
+        "maskedAadhaar": "XXXX-XXXX-1022",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-22-bank",
+      "workerId": "w-22",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2022",
+      "verifiedFields": {
+        "beneficiaryName": "Deepak Bichukale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-22-photo",
+      "workerId": "w-22",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-23": [
+    {
+      "id": "kyc-w-23-aadhaar",
+      "workerId": "w-23",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1023",
+      "verifiedFields": {
+        "name": "Ravindra Gaikwad",
+        "maskedAadhaar": "XXXX-XXXX-1023",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-23-bank",
+      "workerId": "w-23",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2023",
+      "verifiedFields": {
+        "beneficiaryName": "Ravindra Gaikwad",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-23-photo",
+      "workerId": "w-23",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-24": [
+    {
+      "id": "kyc-w-24-aadhaar",
+      "workerId": "w-24",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1024",
+      "verifiedFields": {
+        "name": "Kailash Deshmukh",
+        "maskedAadhaar": "XXXX-XXXX-1024",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-24-bank",
+      "workerId": "w-24",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2024",
+      "verifiedFields": {
+        "beneficiaryName": "Kailash Deshmukh",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-24-photo",
+      "workerId": "w-24",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-25": [
+    {
+      "id": "kyc-w-25-aadhaar",
+      "workerId": "w-25",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1025",
+      "verifiedFields": {
+        "name": "Pramod Jagtap",
+        "maskedAadhaar": "XXXX-XXXX-1025",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-25-bank",
+      "workerId": "w-25",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2025",
+      "verifiedFields": {
+        "beneficiaryName": "Pramod Jagtap",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-25-photo",
+      "workerId": "w-25",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-26": [
+    {
+      "id": "kyc-w-26-aadhaar",
+      "workerId": "w-26",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1026",
+      "verifiedFields": {
+        "name": "Pandurang Suryavanshi",
+        "maskedAadhaar": "XXXX-XXXX-1026",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-26-bank",
+      "workerId": "w-26",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2026",
+      "verifiedFields": {
+        "beneficiaryName": "Pandurang Suryavanshi",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-26-photo",
+      "workerId": "w-26",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-27": [
+    {
+      "id": "kyc-w-27-aadhaar",
+      "workerId": "w-27",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1027",
+      "verifiedFields": {
+        "name": "Dnyaneshwar Lokhande",
+        "maskedAadhaar": "XXXX-XXXX-1027",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-27-bank",
+      "workerId": "w-27",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2027",
+      "verifiedFields": {
+        "beneficiaryName": "Dnyaneshwar Lokhande",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-27-photo",
+      "workerId": "w-27",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-28": [
+    {
+      "id": "kyc-w-28-aadhaar",
+      "workerId": "w-28",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1028",
+      "verifiedFields": {
+        "name": "Vitthal Ghadge",
+        "maskedAadhaar": "XXXX-XXXX-1028",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-28-bank",
+      "workerId": "w-28",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2028",
+      "verifiedFields": {
+        "beneficiaryName": "Vitthal Ghadge",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-28-photo",
+      "workerId": "w-28",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-29": [
+    {
+      "id": "kyc-w-29-aadhaar",
+      "workerId": "w-29",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1029",
+      "verifiedFields": {
+        "name": "Shankar Sharma",
+        "maskedAadhaar": "XXXX-XXXX-1029",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-29-bank",
+      "workerId": "w-29",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2029",
+      "verifiedFields": {
+        "beneficiaryName": "Shankar Sharma",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-29-photo",
+      "workerId": "w-29",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-30": [
+    {
+      "id": "kyc-w-30-aadhaar",
+      "workerId": "w-30",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1030",
+      "verifiedFields": {
+        "name": "Sudhir Salunkhe",
+        "maskedAadhaar": "XXXX-XXXX-1030",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-30-bank",
+      "workerId": "w-30",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2030",
+      "verifiedFields": {
+        "beneficiaryName": "Sudhir Salunkhe",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-30-photo",
+      "workerId": "w-30",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-31": [
+    {
+      "id": "kyc-w-31-aadhaar",
+      "workerId": "w-31",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1031",
+      "verifiedFields": {
+        "name": "Satish Thorat",
+        "maskedAadhaar": "XXXX-XXXX-1031",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-31-bank",
+      "workerId": "w-31",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2031",
+      "verifiedFields": {
+        "beneficiaryName": "Satish Thorat",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-31-photo",
+      "workerId": "w-31",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-32": [],
+  "w-33": [],
+  "w-34": [],
+  "w-35": [],
+  "w-36": [
+    {
+      "id": "kyc-w-36-aadhaar",
+      "workerId": "w-36",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1036",
+      "verifiedFields": {
+        "name": "Amol Rane",
+        "maskedAadhaar": "XXXX-XXXX-1036",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-36-bank",
+      "workerId": "w-36",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2036",
+      "verifiedFields": {
+        "beneficiaryName": "Amol Rane",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-36-photo",
+      "workerId": "w-36",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-37": [
+    {
+      "id": "kyc-w-37-aadhaar",
+      "workerId": "w-37",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1037",
+      "verifiedFields": {
+        "name": "Manoj Babar",
+        "maskedAadhaar": "XXXX-XXXX-1037",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-37-bank",
+      "workerId": "w-37",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2037",
+      "verifiedFields": {
+        "beneficiaryName": "Manoj Babar",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-37-photo",
+      "workerId": "w-37",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-38": [
+    {
+      "id": "kyc-w-38-aadhaar",
+      "workerId": "w-38",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1038",
+      "verifiedFields": {
+        "name": "Vijay Ingale",
+        "maskedAadhaar": "XXXX-XXXX-1038",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-38-bank",
+      "workerId": "w-38",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2038",
+      "verifiedFields": {
+        "beneficiaryName": "Vijay Ingale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-38-photo",
+      "workerId": "w-38",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-39": [
+    {
+      "id": "kyc-w-39-aadhaar",
+      "workerId": "w-39",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1039",
+      "verifiedFields": {
+        "name": "Prashant Karande",
+        "maskedAadhaar": "XXXX-XXXX-1039",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-39-bank",
+      "workerId": "w-39",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2039",
+      "verifiedFields": {
+        "beneficiaryName": "Prashant Karande",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-39-photo",
+      "workerId": "w-39",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-40": [
+    {
+      "id": "kyc-w-40-aadhaar",
+      "workerId": "w-40",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1040",
+      "verifiedFields": {
+        "name": "Sunil Shinde",
+        "maskedAadhaar": "XXXX-XXXX-1040",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-40-bank",
+      "workerId": "w-40",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2040",
+      "verifiedFields": {
+        "beneficiaryName": "Sunil Shinde",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-40-photo",
+      "workerId": "w-40",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-41": [
+    {
+      "id": "kyc-w-41-aadhaar",
+      "workerId": "w-41",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1041",
+      "verifiedFields": {
+        "name": "Sanjay Bhosale",
+        "maskedAadhaar": "XXXX-XXXX-1041",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-41-bank",
+      "workerId": "w-41",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2041",
+      "verifiedFields": {
+        "beneficiaryName": "Sanjay Bhosale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-41-photo",
+      "workerId": "w-41",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-42": [
+    {
+      "id": "kyc-w-42-aadhaar",
+      "workerId": "w-42",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1042",
+      "verifiedFields": {
+        "name": "Avinash Pawar",
+        "maskedAadhaar": "XXXX-XXXX-1042",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-42-bank",
+      "workerId": "w-42",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2042",
+      "verifiedFields": {
+        "beneficiaryName": "Avinash Pawar",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-42-photo",
+      "workerId": "w-42",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-43": [
+    {
+      "id": "kyc-w-43-aadhaar",
+      "workerId": "w-43",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1043",
+      "verifiedFields": {
+        "name": "Tanaji Sawant",
+        "maskedAadhaar": "XXXX-XXXX-1043",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-43-bank",
+      "workerId": "w-43",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2043",
+      "verifiedFields": {
+        "beneficiaryName": "Tanaji Sawant",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-43-photo",
+      "workerId": "w-43",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-44": [
+    {
+      "id": "kyc-w-44-aadhaar",
+      "workerId": "w-44",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1044",
+      "verifiedFields": {
+        "name": "Tukaram Nikam",
+        "maskedAadhaar": "XXXX-XXXX-1044",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-44-bank",
+      "workerId": "w-44",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2044",
+      "verifiedFields": {
+        "beneficiaryName": "Tukaram Nikam",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-44-photo",
+      "workerId": "w-44",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-45": [
+    {
+      "id": "kyc-w-45-aadhaar",
+      "workerId": "w-45",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1045",
+      "verifiedFields": {
+        "name": "Namdev Dhumal",
+        "maskedAadhaar": "XXXX-XXXX-1045",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-45-bank",
+      "workerId": "w-45",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2045",
+      "verifiedFields": {
+        "beneficiaryName": "Namdev Dhumal",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-45-photo",
+      "workerId": "w-45",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-46": [
+    {
+      "id": "kyc-w-46-aadhaar",
+      "workerId": "w-46",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1046",
+      "verifiedFields": {
+        "name": "Narayan Jadhav",
+        "maskedAadhaar": "XXXX-XXXX-1046",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-46-bank",
+      "workerId": "w-46",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2046",
+      "verifiedFields": {
+        "beneficiaryName": "Narayan Jadhav",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-46-photo",
+      "workerId": "w-46",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-47": [
+    {
+      "id": "kyc-w-47-aadhaar",
+      "workerId": "w-47",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1047",
+      "verifiedFields": {
+        "name": "Baban Waghmare",
+        "maskedAadhaar": "XXXX-XXXX-1047",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-47-bank",
+      "workerId": "w-47",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2047",
+      "verifiedFields": {
+        "beneficiaryName": "Baban Waghmare",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-47-photo",
+      "workerId": "w-47",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-48": [
+    {
+      "id": "kyc-w-48-aadhaar",
+      "workerId": "w-48",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1048",
+      "verifiedFields": {
+        "name": "Subhash Jagdale",
+        "maskedAadhaar": "XXXX-XXXX-1048",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-48-bank",
+      "workerId": "w-48",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2048",
+      "verifiedFields": {
+        "beneficiaryName": "Subhash Jagdale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-48-photo",
+      "workerId": "w-48",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-49": [
+    {
+      "id": "kyc-w-49-aadhaar",
+      "workerId": "w-49",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1049",
+      "verifiedFields": {
+        "name": "Chandrakant Kamble",
+        "maskedAadhaar": "XXXX-XXXX-1049",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-49-bank",
+      "workerId": "w-49",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2049",
+      "verifiedFields": {
+        "beneficiaryName": "Chandrakant Kamble",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-49-photo",
+      "workerId": "w-49",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-50": [
+    {
+      "id": "kyc-w-50-aadhaar",
+      "workerId": "w-50",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1050",
+      "verifiedFields": {
+        "name": "Santosh Gawade",
+        "maskedAadhaar": "XXXX-XXXX-1050",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-50-bank",
+      "workerId": "w-50",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2050",
+      "verifiedFields": {
+        "beneficiaryName": "Santosh Gawade",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-50-photo",
+      "workerId": "w-50",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-51": [
+    {
+      "id": "kyc-w-51-aadhaar",
+      "workerId": "w-51",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1051",
+      "verifiedFields": {
+        "name": "Rajesh Kharat",
+        "maskedAadhaar": "XXXX-XXXX-1051",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-51-bank",
+      "workerId": "w-51",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2051",
+      "verifiedFields": {
+        "beneficiaryName": "Rajesh Kharat",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-51-photo",
+      "workerId": "w-51",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-52": [
+    {
+      "id": "kyc-w-52-aadhaar",
+      "workerId": "w-52",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1052",
+      "verifiedFields": {
+        "name": "Vinod Kale",
+        "maskedAadhaar": "XXXX-XXXX-1052",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-52-bank",
+      "workerId": "w-52",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2052",
+      "verifiedFields": {
+        "beneficiaryName": "Vinod Kale",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-52-photo",
+      "workerId": "w-52",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-53": [
+    {
+      "id": "kyc-w-53-aadhaar",
+      "workerId": "w-53",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1053",
+      "verifiedFields": {
+        "name": "Ganesh Chavan",
+        "maskedAadhaar": "XXXX-XXXX-1053",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-53-bank",
+      "workerId": "w-53",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2053",
+      "verifiedFields": {
+        "beneficiaryName": "Ganesh Chavan",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-53-photo",
+      "workerId": "w-53",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-54": [
+    {
+      "id": "kyc-w-54-aadhaar",
+      "workerId": "w-54",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1054",
+      "verifiedFields": {
+        "name": "Nitin Khandagale",
+        "maskedAadhaar": "XXXX-XXXX-1054",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-54-bank",
+      "workerId": "w-54",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2054",
+      "verifiedFields": {
+        "beneficiaryName": "Nitin Khandagale",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-54-photo",
+      "workerId": "w-54",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-55": [
+    {
+      "id": "kyc-w-55-aadhaar",
+      "workerId": "w-55",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1055",
+      "verifiedFields": {
+        "name": "Rohit Gore",
+        "maskedAadhaar": "XXXX-XXXX-1055",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-55-bank",
+      "workerId": "w-55",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2055",
+      "verifiedFields": {
+        "beneficiaryName": "Rohit Gore",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-55-photo",
+      "workerId": "w-55",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-56": [],
+  "w-57": [],
+  "w-58": [],
+  "w-59": [],
+  "w-60": [
+    {
+      "id": "kyc-w-60-aadhaar",
+      "workerId": "w-60",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1060",
+      "verifiedFields": {
+        "name": "Balasaheb Mohite",
+        "maskedAadhaar": "XXXX-XXXX-1060",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-60-bank",
+      "workerId": "w-60",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2060",
+      "verifiedFields": {
+        "beneficiaryName": "Balasaheb Mohite",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-60-photo",
+      "workerId": "w-60",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-61": [
+    {
+      "id": "kyc-w-61-aadhaar",
+      "workerId": "w-61",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1061",
+      "verifiedFields": {
+        "name": "Maruti Mane",
+        "maskedAadhaar": "XXXX-XXXX-1061",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-61-bank",
+      "workerId": "w-61",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2061",
+      "verifiedFields": {
+        "beneficiaryName": "Maruti Mane",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-61-photo",
+      "workerId": "w-61",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-62": [
+    {
+      "id": "kyc-w-62-aadhaar",
+      "workerId": "w-62",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1062",
+      "verifiedFields": {
+        "name": "Baburao Bichukale",
+        "maskedAadhaar": "XXXX-XXXX-1062",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-62-bank",
+      "workerId": "w-62",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2062",
+      "verifiedFields": {
+        "beneficiaryName": "Baburao Bichukale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-62-photo",
+      "workerId": "w-62",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-63": [
+    {
+      "id": "kyc-w-63-aadhaar",
+      "workerId": "w-63",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1063",
+      "verifiedFields": {
+        "name": "Ramchandra Gaikwad",
+        "maskedAadhaar": "XXXX-XXXX-1063",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-63-bank",
+      "workerId": "w-63",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2063",
+      "verifiedFields": {
+        "beneficiaryName": "Ramchandra Gaikwad",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-63-photo",
+      "workerId": "w-63",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-64": [
+    {
+      "id": "kyc-w-64-aadhaar",
+      "workerId": "w-64",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1064",
+      "verifiedFields": {
+        "name": "Kiran Deshmukh",
+        "maskedAadhaar": "XXXX-XXXX-1064",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-64-bank",
+      "workerId": "w-64",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2064",
+      "verifiedFields": {
+        "beneficiaryName": "Kiran Deshmukh",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-64-photo",
+      "workerId": "w-64",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-65": [
+    {
+      "id": "kyc-w-65-aadhaar",
+      "workerId": "w-65",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1065",
+      "verifiedFields": {
+        "name": "Datta Jagtap",
+        "maskedAadhaar": "XXXX-XXXX-1065",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-65-bank",
+      "workerId": "w-65",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2065",
+      "verifiedFields": {
+        "beneficiaryName": "Datta Jagtap",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-65-photo",
+      "workerId": "w-65",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-66": [
+    {
+      "id": "kyc-w-66-aadhaar",
+      "workerId": "w-66",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1066",
+      "verifiedFields": {
+        "name": "Bhagwan Suryavanshi",
+        "maskedAadhaar": "XXXX-XXXX-1066",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-66-bank",
+      "workerId": "w-66",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2066",
+      "verifiedFields": {
+        "beneficiaryName": "Bhagwan Suryavanshi",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-66-photo",
+      "workerId": "w-66",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-67": [
+    {
+      "id": "kyc-w-67-aadhaar",
+      "workerId": "w-67",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1067",
+      "verifiedFields": {
+        "name": "Prakash Lokhande",
+        "maskedAadhaar": "XXXX-XXXX-1067",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-67-bank",
+      "workerId": "w-67",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2067",
+      "verifiedFields": {
+        "beneficiaryName": "Prakash Lokhande",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-67-photo",
+      "workerId": "w-67",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-68": [
+    {
+      "id": "kyc-w-68-aadhaar",
+      "workerId": "w-68",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1068",
+      "verifiedFields": {
+        "name": "Suresh Ghadge",
+        "maskedAadhaar": "XXXX-XXXX-1068",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-68-bank",
+      "workerId": "w-68",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2068",
+      "verifiedFields": {
+        "beneficiaryName": "Suresh Ghadge",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-68-photo",
+      "workerId": "w-68",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-69": [
+    {
+      "id": "kyc-w-69-aadhaar",
+      "workerId": "w-69",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1069",
+      "verifiedFields": {
+        "name": "Dinesh Sharma",
+        "maskedAadhaar": "XXXX-XXXX-1069",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-69-bank",
+      "workerId": "w-69",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2069",
+      "verifiedFields": {
+        "beneficiaryName": "Dinesh Sharma",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-69-photo",
+      "workerId": "w-69",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-70": [
+    {
+      "id": "kyc-w-70-aadhaar",
+      "workerId": "w-70",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1070",
+      "verifiedFields": {
+        "name": "Sandip Salunkhe",
+        "maskedAadhaar": "XXXX-XXXX-1070",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-70-bank",
+      "workerId": "w-70",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2070",
+      "verifiedFields": {
+        "beneficiaryName": "Sandip Salunkhe",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-70-photo",
+      "workerId": "w-70",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-71": [
+    {
+      "id": "kyc-w-71-aadhaar",
+      "workerId": "w-71",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1071",
+      "verifiedFields": {
+        "name": "Ajay Thorat",
+        "maskedAadhaar": "XXXX-XXXX-1071",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-71-bank",
+      "workerId": "w-71",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2071",
+      "verifiedFields": {
+        "beneficiaryName": "Ajay Thorat",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-71-photo",
+      "workerId": "w-71",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-72": [
+    {
+      "id": "kyc-w-72-aadhaar",
+      "workerId": "w-72",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1072",
+      "verifiedFields": {
+        "name": "Deepak Gholap",
+        "maskedAadhaar": "XXXX-XXXX-1072",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-72-bank",
+      "workerId": "w-72",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2072",
+      "verifiedFields": {
+        "beneficiaryName": "Deepak Gholap",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-72-photo",
+      "workerId": "w-72",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-73": [],
+  "w-74": [
+    {
+      "id": "kyc-w-74-aadhaar",
+      "workerId": "w-74",
+      "documentType": "AADHAAR",
+      "status": "MANUAL_REVIEW",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "XXXX-XXXX-1074",
+      "verifiedFields": {
+        "name": "Kailash Sonawanerao",
+        "state": "Maharashtra"
+      },
+      "verifiedAt": "2026-01-21T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "MANUAL_REVIEW",
+          "timestamp": "2026-01-21T10:00:00Z",
+          "details": "Name discrepancy detected between Aadhaar and Bank record",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-75": [
+    {
+      "id": "kyc-w-75-aadhaar",
+      "workerId": "w-75",
+      "documentType": "AADHAAR",
+      "status": "MANUAL_REVIEW",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "XXXX-XXXX-1075",
+      "verifiedFields": {
+        "name": "Pramod Patilrao",
+        "state": "Maharashtra"
+      },
+      "verifiedAt": "2026-01-21T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "MANUAL_REVIEW",
+          "timestamp": "2026-01-21T10:00:00Z",
+          "details": "Name discrepancy detected between Aadhaar and Bank record",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-76": [
+    {
+      "id": "kyc-w-76-aadhaar",
+      "workerId": "w-76",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1076",
+      "verifiedFields": {
+        "name": "Pandurang Rane",
+        "maskedAadhaar": "XXXX-XXXX-1076",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-76-bank",
+      "workerId": "w-76",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2076",
+      "verifiedFields": {
+        "beneficiaryName": "Pandurang Rane",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-76-photo",
+      "workerId": "w-76",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-77": [
+    {
+      "id": "kyc-w-77-aadhaar",
+      "workerId": "w-77",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1077",
+      "verifiedFields": {
+        "name": "Dnyaneshwar Babar",
+        "maskedAadhaar": "XXXX-XXXX-1077",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-77-bank",
+      "workerId": "w-77",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2077",
+      "verifiedFields": {
+        "beneficiaryName": "Dnyaneshwar Babar",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-77-photo",
+      "workerId": "w-77",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-78": [
+    {
+      "id": "kyc-w-78-aadhaar",
+      "workerId": "w-78",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1078",
+      "verifiedFields": {
+        "name": "Vitthal Ingale",
+        "maskedAadhaar": "XXXX-XXXX-1078",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-78-bank",
+      "workerId": "w-78",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2078",
+      "verifiedFields": {
+        "beneficiaryName": "Vitthal Ingale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-78-photo",
+      "workerId": "w-78",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-79": [
+    {
+      "id": "kyc-w-79-aadhaar",
+      "workerId": "w-79",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1079",
+      "verifiedFields": {
+        "name": "Shankar Karande",
+        "maskedAadhaar": "XXXX-XXXX-1079",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-79-bank",
+      "workerId": "w-79",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2079",
+      "verifiedFields": {
+        "beneficiaryName": "Shankar Karande",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-79-photo",
+      "workerId": "w-79",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-80": [
+    {
+      "id": "kyc-w-80-aadhaar",
+      "workerId": "w-80",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1080",
+      "verifiedFields": {
+        "name": "Sudhir Shinde",
+        "maskedAadhaar": "XXXX-XXXX-1080",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-80-bank",
+      "workerId": "w-80",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2080",
+      "verifiedFields": {
+        "beneficiaryName": "Sudhir Shinde",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-80-photo",
+      "workerId": "w-80",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-81": [
+    {
+      "id": "kyc-w-81-aadhaar",
+      "workerId": "w-81",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1081",
+      "verifiedFields": {
+        "name": "Satish Bhosale",
+        "maskedAadhaar": "XXXX-XXXX-1081",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-81-bank",
+      "workerId": "w-81",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2081",
+      "verifiedFields": {
+        "beneficiaryName": "Satish Bhosale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-81-photo",
+      "workerId": "w-81",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-82": [
+    {
+      "id": "kyc-w-82-aadhaar",
+      "workerId": "w-82",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1082",
+      "verifiedFields": {
+        "name": "Arun Pawar",
+        "maskedAadhaar": "XXXX-XXXX-1082",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-82-bank",
+      "workerId": "w-82",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2082",
+      "verifiedFields": {
+        "beneficiaryName": "Arun Pawar",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-82-photo",
+      "workerId": "w-82",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-83": [
+    {
+      "id": "kyc-w-83-aadhaar",
+      "workerId": "w-83",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1083",
+      "verifiedFields": {
+        "name": "Anand Sawant",
+        "maskedAadhaar": "XXXX-XXXX-1083",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-83-bank",
+      "workerId": "w-83",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2083",
+      "verifiedFields": {
+        "beneficiaryName": "Anand Sawant",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-83-photo",
+      "workerId": "w-83",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-84": [
+    {
+      "id": "kyc-w-84-aadhaar",
+      "workerId": "w-84",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1084",
+      "verifiedFields": {
+        "name": "Anil Nikam",
+        "maskedAadhaar": "XXXX-XXXX-1084",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-84-bank",
+      "workerId": "w-84",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2084",
+      "verifiedFields": {
+        "beneficiaryName": "Anil Nikam",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-84-photo",
+      "workerId": "w-84",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-85": [
+    {
+      "id": "kyc-w-85-aadhaar",
+      "workerId": "w-85",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1085",
+      "verifiedFields": {
+        "name": "Mahesh Dhumal",
+        "maskedAadhaar": "XXXX-XXXX-1085",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-85-bank",
+      "workerId": "w-85",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2085",
+      "verifiedFields": {
+        "beneficiaryName": "Mahesh Dhumal",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-85-photo",
+      "workerId": "w-85",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-86": [
+    {
+      "id": "kyc-w-86-aadhaar",
+      "workerId": "w-86",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1086",
+      "verifiedFields": {
+        "name": "Amol Jadhav",
+        "maskedAadhaar": "XXXX-XXXX-1086",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-86-bank",
+      "workerId": "w-86",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2086",
+      "verifiedFields": {
+        "beneficiaryName": "Amol Jadhav",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-86-photo",
+      "workerId": "w-86",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-87": [
+    {
+      "id": "kyc-w-87-aadhaar",
+      "workerId": "w-87",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1087",
+      "verifiedFields": {
+        "name": "Manoj Waghmare",
+        "maskedAadhaar": "XXXX-XXXX-1087",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-87-bank",
+      "workerId": "w-87",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2087",
+      "verifiedFields": {
+        "beneficiaryName": "Manoj Waghmare",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-87-photo",
+      "workerId": "w-87",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-88": [],
+  "w-89": [],
+  "w-90": [
+    {
+      "id": "kyc-w-90-aadhaar",
+      "workerId": "w-90",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1090",
+      "verifiedFields": {
+        "name": "Sunil Gawade",
+        "maskedAadhaar": "XXXX-XXXX-1090",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-90-bank",
+      "workerId": "w-90",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2090",
+      "verifiedFields": {
+        "beneficiaryName": "Sunil Gawade",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-90-photo",
+      "workerId": "w-90",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-91": [
+    {
+      "id": "kyc-w-91-aadhaar",
+      "workerId": "w-91",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1091",
+      "verifiedFields": {
+        "name": "Sanjay Kharat",
+        "maskedAadhaar": "XXXX-XXXX-1091",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-91-bank",
+      "workerId": "w-91",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2091",
+      "verifiedFields": {
+        "beneficiaryName": "Sanjay Kharat",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-91-photo",
+      "workerId": "w-91",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-92": [
+    {
+      "id": "kyc-w-92-aadhaar",
+      "workerId": "w-92",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1092",
+      "verifiedFields": {
+        "name": "Avinash Kale",
+        "maskedAadhaar": "XXXX-XXXX-1092",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-92-bank",
+      "workerId": "w-92",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2092",
+      "verifiedFields": {
+        "beneficiaryName": "Avinash Kale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-92-photo",
+      "workerId": "w-92",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-93": [
+    {
+      "id": "kyc-w-93-aadhaar",
+      "workerId": "w-93",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1093",
+      "verifiedFields": {
+        "name": "Tanaji Chavan",
+        "maskedAadhaar": "XXXX-XXXX-1093",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-93-bank",
+      "workerId": "w-93",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2093",
+      "verifiedFields": {
+        "beneficiaryName": "Tanaji Chavan",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-93-photo",
+      "workerId": "w-93",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-94": [
+    {
+      "id": "kyc-w-94-aadhaar",
+      "workerId": "w-94",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1094",
+      "verifiedFields": {
+        "name": "Tukaram Khandagale",
+        "maskedAadhaar": "XXXX-XXXX-1094",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-94-bank",
+      "workerId": "w-94",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2094",
+      "verifiedFields": {
+        "beneficiaryName": "Tukaram Khandagale",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-94-photo",
+      "workerId": "w-94",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-95": [
+    {
+      "id": "kyc-w-95-aadhaar",
+      "workerId": "w-95",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1095",
+      "verifiedFields": {
+        "name": "Namdev Gore",
+        "maskedAadhaar": "XXXX-XXXX-1095",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-95-bank",
+      "workerId": "w-95",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2095",
+      "verifiedFields": {
+        "beneficiaryName": "Namdev Gore",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-95-photo",
+      "workerId": "w-95",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-96": [
+    {
+      "id": "kyc-w-96-aadhaar",
+      "workerId": "w-96",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1096",
+      "verifiedFields": {
+        "name": "Narayan Shelar",
+        "maskedAadhaar": "XXXX-XXXX-1096",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-96-bank",
+      "workerId": "w-96",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2096",
+      "verifiedFields": {
+        "beneficiaryName": "Narayan Shelar",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-96-photo",
+      "workerId": "w-96",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-97": [
+    {
+      "id": "kyc-w-97-aadhaar",
+      "workerId": "w-97",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1097",
+      "verifiedFields": {
+        "name": "Baban Doke",
+        "maskedAadhaar": "XXXX-XXXX-1097",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-97-bank",
+      "workerId": "w-97",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2097",
+      "verifiedFields": {
+        "beneficiaryName": "Baban Doke",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-97-photo",
+      "workerId": "w-97",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-98": [
+    {
+      "id": "kyc-w-98-aadhaar",
+      "workerId": "w-98",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1098",
+      "verifiedFields": {
+        "name": "Subhash More",
+        "maskedAadhaar": "XXXX-XXXX-1098",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-98-bank",
+      "workerId": "w-98",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2098",
+      "verifiedFields": {
+        "beneficiaryName": "Subhash More",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-98-photo",
+      "workerId": "w-98",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-99": [
+    {
+      "id": "kyc-w-99-aadhaar",
+      "workerId": "w-99",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1099",
+      "verifiedFields": {
+        "name": "Chandrakant Kadam",
+        "maskedAadhaar": "XXXX-XXXX-1099",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-99-bank",
+      "workerId": "w-99",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2099",
+      "verifiedFields": {
+        "beneficiaryName": "Chandrakant Kadam",
+        "ifsc": "SBIN0001234",
+        "bankName": "State Bank of India",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-01-08T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-99-photo",
+      "workerId": "w-99",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-01-08T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-01-08T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-100": [
+    {
+      "id": "kyc-w-100-aadhaar",
+      "workerId": "w-100",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1100",
+      "verifiedFields": {
+        "name": "Santosh Mohite",
+        "maskedAadhaar": "XXXX-XXXX-1100",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-100-bank",
+      "workerId": "w-100",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2100",
+      "verifiedFields": {
+        "beneficiaryName": "Santosh Mohite",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-100-photo",
+      "workerId": "w-100",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-101": [
+    {
+      "id": "kyc-w-101-aadhaar",
+      "workerId": "w-101",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1101",
+      "verifiedFields": {
+        "name": "Rajesh Mane",
+        "maskedAadhaar": "XXXX-XXXX-1101",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-101-bank",
+      "workerId": "w-101",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2101",
+      "verifiedFields": {
+        "beneficiaryName": "Rajesh Mane",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-101-photo",
+      "workerId": "w-101",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-102": [
+    {
+      "id": "kyc-w-102-aadhaar",
+      "workerId": "w-102",
+      "documentType": "AADHAAR",
+      "status": "VERIFIED",
+      "provider": "UIDAI_OFFLINE_SECURE_QR",
+      "verificationMethod": "UIDAI_SECURE_QR_SIGNED",
+      "maskedIdentifier": "XXXX-XXXX-1102",
+      "verifiedFields": {
+        "name": "Vinod Bichukale",
+        "maskedAadhaar": "XXXX-XXXX-1102",
+        "signatureVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:00:00Z",
+      "auditTrail": [
+        {
+          "action": "MANUAL_INSPECTION",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:00:00Z",
+          "details": "Verified via portal",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-102-bank",
+      "workerId": "w-102",
+      "documentType": "BANK_ACCOUNT",
+      "status": "VERIFIED",
+      "provider": "NPCI_PENNY_DROP_IMPS",
+      "verificationMethod": "PENNY_DROP_IMPS",
+      "maskedIdentifier": "XXXXXX2102",
+      "verifiedFields": {
+        "beneficiaryName": "Vinod Bichukale",
+        "ifsc": "HDFC0001234",
+        "bankName": "HDFC Bank",
+        "nameMatchScore": 100
+      },
+      "verifiedAt": "2025-03-02T10:15:00Z",
+      "auditTrail": [
+        {
+          "action": "PENNY_DROP",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:15:00Z",
+          "details": "Penny drop verified",
+          "actorUserId": "usr-1"
+        }
+      ]
+    },
+    {
+      "id": "kyc-w-102-photo",
+      "workerId": "w-102",
+      "documentType": "PHOTOGRAPH",
+      "status": "VERIFIED",
+      "provider": "OFFICIAL_GOVERNMENT_PORTAL",
+      "verificationMethod": "MANUAL_PORTAL_INSPECTION",
+      "maskedIdentifier": "PHOTO-OK",
+      "verifiedFields": {
+        "photoVerified": true
+      },
+      "verifiedAt": "2025-03-02T10:20:00Z",
+      "auditTrail": [
+        {
+          "action": "PHOTO_CHECK",
+          "status": "VERIFIED",
+          "timestamp": "2025-03-02T10:20:00Z",
+          "details": "Photograph clear",
+          "actorUserId": "usr-1"
+        }
+      ]
+    }
+  ],
+  "w-103": [],
+  "w-104": []
+}
